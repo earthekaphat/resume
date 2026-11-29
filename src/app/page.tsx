@@ -18,7 +18,7 @@ export default function Home() {
           <T en="What do you want to do today?" th="วันนี้อยากทำอะไรดี?" />
         </h1>
         <p className="muted">
-          <T en="Pick one: my resume, a travel map, a random picker, trip plans, or two-player games." th="เลือกได้เลย มีเรซูเม่ แผนที่ประเทศที่เคยไป เครื่องมือสุ่ม แพลนเที่ยว และเกมเล่นสองคน" />
+          <T en="Pick one: my resume, an image studio, a random picker, trip plans, or party games." th="เลือกได้เลย มีเรซูเม่ สตูดิโอทำรูป เครื่องมือสุ่ม แพลนเที่ยว และเกมปาร์ตี้" />
         </p>
       </header>
 
@@ -38,12 +38,12 @@ export default function Home() {
         </Link>
 
         <Link href="/game" className="tile tile--game">
-          <span className="tile__kicker mono">game · 2 players</span>
+          <span className="tile__kicker mono">game · 2–10 players</span>
           <h2>
-            <T en="Guess the Number" th="เกมหาคนแพ้" />
+            <T en="Find the Loser" th="เกมหาคนแพ้" />
           </h2>
           <p>
-            <T en="Four quick games to find the loser: Mind Duel, Number Bomb, Stop at 10.00 and Reaction Duel. One phone, two players." th="4 เกมสั้น ๆ ไว้หาคนแพ้: ทายใจ เลขระเบิด หยุดเวลา 10.00 และดวลความไว เล่นสองคนด้วยมือถือเครื่องเดียว" />
+            <T en="Quick two-player duels plus party games for the whole group: What am I? and Head Rush. All on one phone." th="เกมดวลสองคน และเกมปาร์ตี้เล่นกันทั้งแก๊ง: บนหัวฉันคืออะไร? และทายไวบนหัว เล่นด้วยมือถือเครื่องเดียว" />
           </p>
           <span className="tile__digits mono" aria-hidden>
             {[3, "?", 7].map((d, i) => (
@@ -56,12 +56,12 @@ export default function Home() {
         </Link>
 
         <Link href="/map" className="tile tile--map">
-          <span className="tile__kicker mono">tool · new</span>
+          <span className="tile__kicker mono">studio · new</span>
           <h2>
-            <T en="Travel map" th="แผนที่ประเทศที่เคยไป" />
+            <T en="Image studio" th="สตูดิโอทำรูป" />
           </h2>
           <p>
-            <T en="Countries, Thai provinces and a trip calendar. Mark where you’ve been and download it." th="แผนที่โลก จังหวัดในไทย และปฏิทินทริป เลือกที่เคยไปแล้วดาวน์โหลดเป็นรูปได้" />
+            <T en="Make story-ready images: travel maps, a trip calendar and monthly photo dumps, in lots of styles." th="ทำรูปไว้ลงสตอรี่: แผนที่ที่เคยไป ปฏิทินทริป และ photo dump รายเดือน มีหลายสไตล์ให้เลือก" />
           </p>
           <span className="tile__globe" aria-hidden>
             <i />

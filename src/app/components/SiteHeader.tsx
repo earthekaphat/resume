@@ -7,7 +7,7 @@ import { LangSwitch, useLang } from "../i18n";
 const LINKS = [
   { href: "/resume", en: "Resume", th: "เรซูเม่" },
   { href: "/game", en: "Game", th: "เกม" },
-  { href: "/map", en: "Map", th: "แผนที่" },
+  { href: "/map", en: "Studio", th: "สตูดิโอ" },
   { href: "/random", en: "Random", th: "สุ่ม" },
   { href: "/trips", en: "Trips", th: "ทริป" },
 ];
