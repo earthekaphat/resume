@@ -99,6 +99,13 @@ h1{font:700 26px/1.15 var(--f-display);margin:6px 0 0;text-wrap:balance}
 .amap{display:inline-flex;align-items:center;gap:6px;margin-top:12px;background:var(--amap);color:#fff;text-decoration:none;border-radius:999px;padding:6px 12px;font:600 13px/1 var(--f-body);white-space:nowrap}
 .opts .amap{margin:0;padding:5px 10px;font-size:12px;flex:0 0 auto}
 .amap svg{width:13px;height:13px}
+.cpy{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--amap);background:transparent;color:var(--amap);border-radius:999px;padding:6px 12px;font:600 13px/1 var(--f-body);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cpy svg{width:13px;height:13px}
+.cpy.is-done{background:var(--amap);color:#fff}
+.opts .cpy{padding:5px 10px;font-size:12px;flex:0 0 auto}
+.opts .acts{display:flex;gap:6px;flex:0 0 auto;margin-left:auto}
+.opts li{flex-wrap:wrap}
+.opts li>div{flex:1 1 200px}
 
 .leg{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding-block:2px}
 .leg .dot{justify-self:center;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid currentColor;margin-top:7px;position:relative;z-index:1}
@@ -386,6 +393,8 @@ const dpURL=kw=>"https://www.dianping.com/search/keyword/1/0_"+encodeURIComponen
 const MODES={walk:["เดิน","--walk"],didi:["DiDi","--didi"],maglev:["Maglev","--maglev"],L2:["Line 2","--L2"],L13:["Line 13","--L13"],L16:["Line 16","--L16"],shuttle:["Shuttle","--shuttle"]};
 const amapURL=kw=>"https://uri.amap.com/search?keyword="+encodeURIComponent(kw)+"&city=310000&view=map&src=shanghai-pocket&callnative=1";
 const PINICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+const COPYICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 3h9a2 2 0 0 1 2 2v11h-2V5H8zM5 7h9a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zm0 2v11h9V9z"/></svg>';
+const cpyBtn=(cn,label)=>`<button type="button" class="cpy" data-cn="${esc(cn)}" aria-label="คัดลอกชื่อจีน ${esc(cn)}">${COPYICON}<span>${label}</span></button>`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -549,20 +558,20 @@ function renderTimeline(){
   const menu=arr=>`<div class="chips"><span class="lab">เมนูแนะนำ</span></div><ul class="menu">${arr.map(x=>{const [a,...b]=x.split(" · ");return `<li><span class="dish">${esc(a)}</span><span class="th">${esc(b.join(" · "))}</span></li>`}).join("")}</ul>`;
   const queue=it=>{let h="";
     if(it.q)h+=`<div class="q"><div class="q-h">จองคิว / กดคิว</div><div class="q-r"><b>แอป</b><span>${esc(it.q.app)}</span></div><div class="q-r"><b>กดตอน</b><span>${esc(it.q.when)}</span></div>${it.q.tip?`<div class="q-r"><b>หมายเหตุ</b><span>${esc(it.q.tip)}</span></div>`:""}</div>`;
-    if(it.alt)h+=`<div class="chips"><span class="lab">ร้านสำรองถ้าคิวยาว</span></div><ul class="opts">${it.alt.map(([n,c])=>`<li><div style="min-width:0"><b>${esc(n)}</b><div class="cn">${esc(c)}</div></div><a class="amap" href="${amapURL(c)}" target="_blank" rel="noopener">${PINICON}Amap</a></li>`).join("")}</ul>`;
+    if(it.alt)h+=`<div class="chips"><span class="lab">ร้านสำรองถ้าคิวยาว</span></div><ul class="opts">${it.alt.map(([n,c])=>`<li><div style="min-width:0"><b>${esc(n)}</b><div class="cn">${esc(c)}</div></div><span class="acts">${cpyBtn(c,"คัดลอก")}<a class="amap" href="${amapURL(c)}" target="_blank" rel="noopener">${PINICON}Amap</a></span></li>`).join("")}</ul>`;
     return h;};
   tl.innerHTML=d.items.map(it=>{
     if(it.k==="l"){const [lab,v]=MODES[it.m];
       return `<li class="leg" style="color:var(${v})"><span class="dot"></span><div class="ride"><span class="mode" style="background:var(${v})">${lab}</span><span style="color:var(--ink)">${esc(it.txt)}</span><span class="dur">${esc(it.dur)}</span></div></li>`;}
     const chips=(lab,arr)=>arr&&arr.length?`<div class="chips"><span class="lab">${lab}</span>${arr.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div>`:"";
-    const opts=it.opts?`<div class="chips"><span class="lab">ร้านให้เลือก</span></div><ul class="opts">${it.opts.map(([n,c])=>`<li><div style="min-width:0"><b>${esc(n)}</b><div class="cn">${esc(c)}</div></div><a class="amap" href="${amapURL(c)}" target="_blank" rel="noopener">${PINICON}Amap</a></li>`).join("")}</ul>`:"";
+    const opts=it.opts?`<div class="chips"><span class="lab">ร้านให้เลือก</span></div><ul class="opts">${it.opts.map(([n,c])=>`<li><div style="min-width:0"><b>${esc(n)}</b><div class="cn">${esc(c)}</div></div><span class="acts">${cpyBtn(c,"คัดลอก")}<a class="amap" href="${amapURL(c)}" target="_blank" rel="noopener">${PINICON}Amap</a></span></li>`).join("")}</ul>`:"";
     return `<li class="stop" id="s${it.n}"><button class="num${it.p==="hotel"?" home":""}" data-n="${it.n}" aria-label="ดูจุด ${it.n} บนแผนที่">${it.n}</button>
       <div class="card">${photo(it)}<div class="when">${esc(it.t)}</div>
       <div class="ttl"><h3>${esc(it.name)}</h3>${it.tag?`<span class="tag">${esc(it.tag)}</span>`:""}</div>
       ${it.cn?`<div class="cn">${esc(it.cn)}</div>`:""}
       ${it.br?`<div class="br"><div><b>สาขา</b><span>${esc(it.br)}</span></div><div><b>เวลาเปิด</b><span>${esc(it.hrs)} <em class="${it.hok?"ok":"warn"}">${it.hok?"✓ ตรงกับเวลาในแพลน":"⚠ เช็กก่อนไป"}</em></span></div></div>`:""}
       ${chips("แวะ / ดู",it.see)}${it.food?menu(it.eat):chips("ของกิน",it.eat)}${opts}${queue(it)}
-      ${it.cn||it.dp?`<div class="links">${it.cn?`<a class="amap" href="${amapURL(it.cn)}" target="_blank" rel="noopener">${PINICON}เปิดใน Amap</a>`:""}${it.dp?`<a class="dp" href="${dpURL(it.dp)}" target="_blank" rel="noopener">ดูรูปเมนูใน Dianping ↗</a>`:""}</div>`:""}
+      ${it.cn||it.dp?`<div class="links">${it.cn?`<a class="amap" href="${amapURL(it.cn)}" target="_blank" rel="noopener">${PINICON}เปิดใน Amap</a>${cpyBtn(it.cn,"คัดลอกชื่อจีน")}`:""}${it.dp?`<a class="dp" href="${dpURL(it.dp)}" target="_blank" rel="noopener">ดูรูปเมนูใน Dianping ↗</a>`:""}</div>`:""}
       </div></li>`;
   }).join("");
   tl.querySelectorAll(".num").forEach(b=>b.addEventListener("click",()=>focusStop(+b.dataset.n,false)));
@@ -602,6 +611,23 @@ document.getElementById("credits").innerHTML=Object.entries(CREDIT).map(([k,c])=
 renderTabs(); select(initialDay(),false);
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>drawMap());
 new MutationObserver(()=>drawMap()).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+
+// Copy a place's Chinese name, to paste into DiDi or a map search.
+async function copyText(text){
+  try{await navigator.clipboard.writeText(text);return true}catch(e){}
+  const ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;opacity:0";
+  document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,text.length);
+  let ok=false;try{ok=document.execCommand("copy")}catch(e){}
+  ta.remove();return ok;
+}
+document.addEventListener("click",async e=>{
+  const b=e.target.closest(".cpy");if(!b)return;
+  const ok=await copyText(b.dataset.cn);
+  const span=b.querySelector("span");const old=span.dataset.old||span.textContent;span.dataset.old=old;
+  span.textContent=ok?"คัดลอกแล้ว ✓":"คัดลอกไม่ได้";b.classList.toggle("is-done",ok);
+  try{navigator.vibrate&&navigator.vibrate(30)}catch(_){}
+  clearTimeout(b._t);b._t=setTimeout(()=>{span.textContent=old;b.classList.remove("is-done")},1600);
+});
 </script>
 
 </body>
