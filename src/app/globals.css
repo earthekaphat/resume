@@ -929,3 +929,11 @@ span.hx-day__num { cursor: default; }
 .hx-people li.is-me b { color: var(--accent); }
 .hx-people .mono { font-size: 12.5px; }
 .hx-people .btn { font-size: 13px; }
+.hx-head { position: relative; }
+.hx-deco { position: absolute; top: 0; right: 0; font-size: 22px; letter-spacing: 4px; animation: hxFloat 3s ease-in-out infinite; }
+@keyframes hxFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@media (max-width: 520px) { .hx-deco { position: static; display: block; } }
+.hx-me { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px 10px 16px; border-radius: 16px; border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); font-size: 14px; }
+.hx-me b { color: var(--accent); }
+.hx-me .btn { font-size: 13px; padding: 7px 12px; }
+@media (prefers-reduced-motion: reduce) { .hx-deco { animation: none; } }

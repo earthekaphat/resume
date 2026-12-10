@@ -283,11 +283,14 @@ export function Hangout() {
   return (
     <div className="hx">
       <header className="page-head hx-head">
-        <p className="eyebrow mono">{t("friends only · 13–31 Dec 2026", "เฉพาะเพื่อน · 13–31 ธ.ค. 2026")}</p>
-        <h1>{t("When are you free?", "ว่างวันไหนบ้าง?")}</h1>
+        <p className="eyebrow mono">🎁 {t("year-end gift swap · 13–31 Dec 2026", "จับฉลากปลายปี · 13–31 ธ.ค. 2026")}</p>
+        <h1>{t("Pick a day for our Christmas gift swap", "หาวันไปจับฉลากคริสต์มาส")}</h1>
         <p className="muted">
-          {t("Put your name, tap the slots you’re free and save. Everyone can see which day and time works for the most people.", "ใส่ชื่อ แตะช่องที่ว่าง แล้วกดบันทึก ทุกคนดูสรุปได้ว่าวันไหนเวลาไหนคนว่างเยอะที่สุด")}
+          {t("Put your name, tap every slot you’re free and save. The summary shows which day and time works for the most people. You can come back and change it any time.", "ใส่ชื่อ แตะทุกช่องที่ว่าง แล้วกดบันทึก ดูสรุปได้ว่าวันไหนเวลาไหนคนว่างเยอะที่สุด กลับมาแก้ได้ตลอด")}
         </p>
+        <span className="hx-deco" aria-hidden>
+          🎄 🎁 ✨ 🎅
+        </span>
       </header>
 
       <div className="maptabs__bar hx-tabs" role="tablist">
@@ -314,6 +317,19 @@ export function Hangout() {
         </p>
       )}
 
+      {mine && (
+        <div className="hx-me">
+          <span>
+            {t("You’re in as", "คุณกรอกไว้ในชื่อ")} <b>{mine.name}</b> · {t(`${mine.slots.length} slots`, `${mine.slots.length} ช่อง`)}
+          </span>
+          {view === "summary" && (
+            <button type="button" className="btn btn--ghost" onClick={() => setView("fill")}>
+              ✏️ {t("Change my days", "แก้วันว่างของฉัน")}
+            </button>
+          )}
+        </div>
+      )}
+
       {view === "fill" ? (
         <div className="tmap__card hx-card">
           <label className="hx-name">
@@ -332,7 +348,7 @@ export function Hangout() {
           </label>
           {list.length > 0 && !mine && (
             <div className="hx-already">
-              <span className="muted">{t("Filled in on another phone? Tap your name:", "เคยกรอกจากเครื่องอื่น? แตะชื่อตัวเอง:")}</span>
+              <span className="muted">{t("Already filled in (maybe on another phone)? Tap your name to edit it:", "เคยกรอกแล้ว (หรือกรอกจากเครื่องอื่น)? แตะชื่อตัวเองเพื่อแก้ไข:")}</span>
               <div>
                 {list.map((p) => (
                   <button key={p.id} type="button" className="hx-chip" onClick={() => editAs(p)}>
@@ -427,7 +443,7 @@ export function Hangout() {
                       <b>{p.name}</b>
                       <span className="mono muted">{t(`${p.slots.length} slots`, `${p.slots.length} ช่อง`)}</span>
                       <button type="button" className="btn btn--text" onClick={() => editAs(p)}>
-                        {p.id === me ? t("Edit", "แก้ไข") : t("This is me", "นี่ฉันเอง")}
+                        {p.id === me ? t("Edit", "แก้ไข") : t("That’s me, edit", "นี่ฉัน แก้ไข")}
                       </button>
                     </li>
                   ))}

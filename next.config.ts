@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: path.join(__dirname),
   },
+  // The gift-swap day finder moved to a shorter link.
+  async redirects() {
+    return [{ source: "/hangout", destination: "/xmas", permanent: false }];
+  },
 };
 
 export default nextConfig;
