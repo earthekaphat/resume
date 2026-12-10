@@ -853,3 +853,79 @@ a.trip:hover .trip__cover img { transform: scale(1.05); }
 .crop__zoom input { flex: 1; accent-color: var(--accent); }
 .crop__hint { margin: 0; text-align: center; font-size: 12.5px; }
 .crop__actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+
+/* ---------- hangout: who's free when (hidden page) ---------- */
+.hx { display: grid; gap: 14px; max-width: 680px; width: 100%; }
+.hx-head h1 { background: linear-gradient(100deg, var(--ink) 20%, var(--accent) 55%, var(--pink) 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hx-tabs { justify-self: start; }
+.hx-card { display: grid; gap: 12px; }
+.hx-err { margin: 0; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--amber); color: var(--amber); font-size: 14px; }
+.hx-name { display: grid; gap: 6px; }
+.hx-name .mono { font-size: 12.5px; }
+.hx-name input { font: 600 18px/1.2 var(--f-body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; min-width: 0; }
+.hx-name input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--glow); }
+.hx-already { display: grid; gap: 6px; font-size: 13px; }
+.hx-already > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.hx-chip { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 5px 12px; font: 600 13px/1.2 var(--f-body); cursor: pointer; }
+.hx-chip:hover { border-color: var(--accent); }
+.hx-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13.5px; }
+.hx-quick { display: flex; flex-wrap: wrap; gap: 6px; }
+.hx-quick .btn { font-size: 13px; padding: 7px 12px; }
+
+.hx-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.hx-cal__dow { text-align: center; font: 600 11.5px/1 var(--f-mono); color: var(--muted); padding-bottom: 2px; }
+.hx-day { display: grid; gap: 4px; min-width: 0; padding: 4px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); }
+.hx-day.is-special { border-color: color-mix(in srgb, var(--pink) 55%, var(--line)); background: color-mix(in srgb, var(--pink) 7%, var(--bg)); }
+.hx-day__num { display: flex; align-items: center; justify-content: center; gap: 2px; border: 0; background: none; color: var(--ink); font: 700 clamp(13px, 3.6vw, 16px)/1 var(--f-display); padding: 3px 0; border-radius: 8px; cursor: pointer; }
+span.hx-day__num { cursor: default; }
+.hx-day__num i { font-style: normal; font-size: 10px; }
+.hx-day__num.is-on { color: var(--accent); }
+.hx-slot {
+  display: grid; place-items: center; height: clamp(28px, 8vw, 36px); border-radius: 9px; border: 1px dashed var(--line); background: transparent;
+  font-size: clamp(13px, 3.6vw, 17px); cursor: pointer; filter: grayscale(1) opacity(.45); transition: transform .15s, background .2s, filter .2s, border-color .2s;
+}
+.hx-slot:active { transform: scale(.92); }
+.hx-slot.is-on { filter: none; border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 22%, transparent); animation: hxPop .3s cubic-bezier(.3,1.6,.5,1); }
+@keyframes hxPop { from { transform: scale(.75); } to { transform: none; } }
+
+.hx-heat {
+  --a: 0; position: relative; display: flex; align-items: center; justify-content: center; gap: 2px; height: clamp(28px, 8vw, 36px); border-radius: 9px; cursor: pointer;
+  border: 1px solid color-mix(in srgb, var(--accent) calc(var(--a) * 100%), var(--line));
+  background: color-mix(in srgb, var(--accent) calc(var(--a) * 70%), transparent); color: var(--ink);
+}
+.hx-heat span { font-size: clamp(10px, 2.8vw, 13px); opacity: .7; }
+.hx-heat b { font: 700 clamp(12px, 3.4vw, 15px)/1 var(--f-mono); }
+.hx-heat.is-top { box-shadow: 0 0 0 2px var(--amber); }
+.hx-heat.is-focus { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+.hx-savebar {
+  position: sticky; bottom: 12px; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 10px 10px 16px; border-radius: 18px; border: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 12px 30px rgba(0,0,0,.35);
+}
+.hx-savebar .mono { font-size: 12.5px; }
+.hx-errtxt { color: var(--amber); }
+.hx-remove { justify-self: start; font-size: 13px; }
+
+.hx-summary { display: grid; gap: 14px; }
+.hx-sec { margin: 0; font-size: 12.5px; }
+.hx-empty { justify-items: center; text-align: center; padding-block: 28px; }
+.hx-empty p { margin: 0; }
+.hx-rank { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.hx-rank li { position: relative; overflow: hidden; display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--line); animation: pop .4s ease-out both; }
+.hx-rank li > div { display: grid; gap: 2px; min-width: 0; }
+.hx-rank li .muted { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hx-rank li.is-best { border-color: var(--amber); background: color-mix(in srgb, var(--amber) 10%, transparent); }
+.hx-rank__no { font: 700 16px/1 var(--f-mono); text-align: center; }
+.hx-rank__n { font-size: 18px; font-weight: 600; }
+.hx-rank__bar { position: absolute; left: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--amber)); }
+.hx-detail { display: grid; gap: 6px; padding: 12px 14px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); font-size: 14px; animation: pop .3s ease-out; }
+.hx-detail p { margin: 0; }
+.hx-detail__title { font-weight: 700; }
+.hx-ok { color: var(--accent); font-weight: 700; }
+.hx-hint { margin: 0; font-size: 13px; }
+.hx-people { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.hx-people li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 10px; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+.hx-people li.is-me b { color: var(--accent); }
+.hx-people .mono { font-size: 12.5px; }
+.hx-people .btn { font-size: 13px; }
