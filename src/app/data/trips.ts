@@ -32,6 +32,21 @@ export const TRIPS: Trip[] = [
     highlights: ["Disneyland", "The Bund", "Wukang Road", "Xintiandi", "Haichang"],
   },
   {
+    slug: "beijing",
+    city: "Beijing",
+    country: "China",
+    dates: "19–23 Feb 2027",
+    days: 5,
+    summary: "Makha Bucha long weekend with friends: Universal, the Great Wall at Mutianyu, and night food streets instead of temples.",
+    href: "/beijing.html",
+    cover: {
+      src: "/trips/beijing.jpg",
+      credit: "Lloyd Tudor · CC BY-SA 4.0",
+      creditHref: "https://commons.wikimedia.org/wiki/File:The_Mutianyu_section_of_the_Great_Wall_of_China.jpg",
+    },
+    highlights: ["Universal Beijing", "Mutianyu Great Wall", "Guijie", "Houhai", "Sanlitun"],
+  },
+  {
     slug: "malapascua",
     city: "Malapascua",
     country: "Philippines",
