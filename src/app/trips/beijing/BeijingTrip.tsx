@@ -7,7 +7,6 @@ import {
   AREAS,
   FLIGHTS,
   HOTELS,
-  HOTEL_LABEL,
   KNOW,
   OTHER_COSTS,
   PLANS,
@@ -22,6 +21,7 @@ import {
   type HotelKey,
 } from "./data";
 import { GALLERY } from "./gallery";
+import { TripMap, type MapFocus } from "./TripMap";
 
 const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
 const OTHER_SUM = OTHER_COSTS.reduce((a, [, v]) => a + v, 0);
@@ -40,6 +40,7 @@ export function BeijingTrip() {
   const [ht, setHt] = useState<HotelKey>("saga");
   const [pax, setPax] = useState(6);
   const [open, setOpen] = useState<string | null>(null);
+  const [focus, setFocus] = useState<MapFocus>(null);
 
   const flight = FLIGHTS[fl];
   const hotel = HOTELS[ht];
@@ -182,13 +183,6 @@ export function BeijingTrip() {
           })}
         </div>
         <p className={s.note}>รูปโรงแรมเป็นของโรงแรมเอง เลยลิงก์ไปที่ Trip.com แทน ลิงก์จะใส่วันที่ตามไฟลต์ที่เลือกให้</p>
-        <details className={s.why}>
-          <summary>ทำไมไม่เช่าบ้านทั้งหลัง</summary>
-          <p>
-            คนต่างชาติที่พักในจีนต้องแจ้งที่พักกับตำรวจภายใน 24 ชม. โรงแรมทำให้ตอนเช็กอิน แต่ถ้าเช่าบ้านต้องให้เจ้าของพาไปแจ้งเอง หรือแจ้งผ่านระบบออนไลน์ที่เพิ่งเริ่มใช้
-            แอปเช่าบ้านหลักคือ Tujia ซึ่งต้องคุยกับเจ้าของเป็นภาษาจีน หลายที่ไม่รับคนต่างชาติ ส่วน Airbnb ปิดตลาดในจีนไปแล้ว คิดต่อหัวแล้วโรงแรมห้องละ 3 คนราคาพอๆ กัน
-          </p>
-        </details>
 
         <h3 className={s.step}>
           <span>3</span>จำนวนคน
@@ -243,21 +237,24 @@ export function BeijingTrip() {
 
       <section id="map" className={s.section}>
         <h2 className={s.h2}>แผนที่</h2>
-        <p className={s.sub}>หมุดแดงคือโรงแรม (ตัวที่เลือกเป็นหมุดใหญ่) หมุดดำคือที่เที่ยว เลขตรงกับรายการด้านล่าง บนมือถือเลื่อนแผนที่ได้ทุกทิศ</p>
-        <TripMap selected={ht} />
-        <p className={s.note}>
-          แผนที่ © ผู้ร่วมพัฒนา <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · หมุดวางตามพิกัดโดยประมาณ
-        </p>
+        <p className={s.sub}>รูปกลมคือที่เที่ยว เลขตรงกับรายการด้านล่าง ไอคอนเตียงคือโรงแรม (ตัวที่เลือกเป็นสีแดง) แตะหมุดเพื่อดูรายละเอียด บนมือถือใช้สองนิ้วเลื่อนแผนที่</p>
+        <TripMap selected={ht} focus={focus} />
         <ol className={s.areas}>
           {AREAS.map((a) => (
             <li key={a.n}>
-              <span className={s.pin}>{a.n}</span>
-              <div>
+              <button type="button" className={s.areaBtn} onClick={() => setFocus({ n: a.n, at: Date.now() })} aria-label={`ดู ${a.name} บนแผนที่`}>
+                <Image src={a.photo.src} alt="" width={240} height={160} sizes="120px" className={s.areaImg} />
+                <span className={s.pin}>{a.n}</span>
+              </button>
+              <div className={s.areaText}>
                 <h3>
                   {a.name} <small>{a.pinyin}</small>
                 </h3>
                 <p>{a.about}</p>
                 {a.eat && <p className={s.eat}>กิน: {a.eat}</p>}
+                <button type="button" className={s.onMap} onClick={() => setFocus({ n: a.n, at: Date.now() })}>
+                  ดูบนแผนที่
+                </button>
               </div>
             </li>
           ))}
@@ -359,6 +356,25 @@ export function BeijingTrip() {
             {GALLERY.wall[0].credit}
           </a>
         </p>
+        <p>
+          แผนที่ ©{" "}
+          <a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer">
+            OpenFreeMap
+          </a>{" "}
+          ·{" "}
+          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">
+            OpenStreetMap
+          </a>{" "}
+          · รูปในรายการบนแผนที่:{" "}
+          {AREAS.map((a, i) => (
+            <span key={a.n}>
+              {i > 0 && " · "}
+              <a href={a.photo.href} target="_blank" rel="noopener noreferrer">
+                {a.n} {a.photo.credit}
+              </a>
+            </span>
+          ))}
+        </p>
       </footer>
 
       <a href="#book" className={s.bar} aria-label={`รวมต่อคนประมาณ ${fmt(perHeadRounded)} บาท แก้ตัวเลือก`}>
@@ -372,100 +388,6 @@ export function BeijingTrip() {
       </a>
 
       <Lightbox spot={open} onClose={() => setOpen(null)} />
-    </div>
-  );
-}
-
-/* ---------- map ---------- */
-
-const IW = 1400,
-  IH = 1216,
-  TX0 = 13486.535111,
-  TXS = 8.192,
-  TY0 = 6202.64092,
-  TYS = 7.123013,
-  Z = 16384;
-const mx = (lng: number) => (((lng + 180) / 360) * Z - TX0) / TXS * IW;
-const my = (lat: number) => {
-  const r = (lat * Math.PI) / 180;
-  return (((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * Z - TY0) / TYS * IH;
-};
-
-function Label({ x, y, a, top, bottom, size = 26, color = "#2b1d1a" }: { x: number; y: number; a: "start" | "middle" | "end"; top: string; bottom: string; size?: number; color?: string }) {
-  return (
-    <>
-      <text x={x} y={y} textAnchor={a} fontSize={size} fontWeight={700} fill={color} className={s.halo}>
-        {top}
-      </text>
-      <text x={x} y={y + size - 1} textAnchor={a} fontSize={size * 0.77} fontWeight={500} fill="#4a3a35" className={s.halo}>
-        {bottom}
-      </text>
-    </>
-  );
-}
-
-function TripMap({ selected }: { selected: HotelKey }) {
-  const box = useRef<HTMLDivElement>(null);
-  // On a narrow screen the map is wider than the box: bring the chosen hotel into view.
-  useEffect(() => {
-    const el = box.current;
-    if (!el || el.scrollWidth <= el.clientWidth + 4) return;
-    const [lng, lat] = HOTELS[selected].lngLat;
-    const k = el.scrollWidth / IW;
-    el.scrollTo({ left: mx(lng) * k - el.clientWidth / 2, top: my(lat) * k - el.clientHeight / 2, behavior: "smooth" });
-  }, [selected]);
-
-  const notes: [number, number, string, string, "start" | "end"][] = [
-    [IW - 24, 46, "↗ กำแพงเมืองจีนมู่เถียนอวี้", "Mùtiányù 慕田峪 · รถตู้ราว 1.5 ชม.", "end"],
-    [IW - 24, 112, "↗ สนามบิน PEK (การบินไทย, Air China)", "Shǒudū Jīchǎng 首都机场 · Airport Express ราว 20 นาที", "end"],
-    [IW - 24, IH - 130, "↘ Universal Beijing", "Huánqiú Yǐngchéng 环球影城 · รถไฟใต้ดินราว 1 ชม.", "end"],
-    [24, IH - 60, "↓ สนามบินต้าซิง PKX (China Eastern)", "Dàxīng Jīchǎng 大兴机场 · ราว 1 ชม.", "start"],
-  ];
-  const sx = mx(116.4565),
-    sy = my(39.961);
-
-  return (
-    <div className={s.mapBox} ref={box}>
-      <svg viewBox={`0 0 ${IW} ${IH}`} className={s.mapSvg} role="img" aria-label="แผนที่ใจกลางปักกิ่ง ปักหมุดโรงแรม 3 ตัวเลือกกับย่านกินเที่ยว">
-        <image href="/trips/beijing/map.jpg" width={IW} height={IH} />
-        {notes.map(([x, y, a, b, an]) => (
-          <Label key={a} x={x} y={y} a={an} top={a} bottom={b} size={27} color="#a3221b" />
-        ))}
-        <rect x={sx - 14} y={sy - 14} width={28} height={28} rx={6} fill="#1f5fa8" stroke="#fff" strokeWidth={3} />
-        <text x={sx} y={sy + 7} textAnchor="middle" fontSize={19} fontWeight={700} fill="#fff">
-          M
-        </text>
-        <Label x={sx + 22} y={sy - 8} a="start" top="รถไฟสนามบิน PEK" bottom="Sānyuánqiáo 三元桥" size={20} color="#1f5fa8" />
-        {AREAS.map((p) => {
-          const x = mx(p.lngLat[0]),
-            y = my(p.lngLat[1]);
-          return (
-            <g key={p.n}>
-              <circle cx={x} cy={y} r={19} fill="#2b1d1a" stroke="#fff" strokeWidth={4} />
-              <text x={x} y={y + 7} textAnchor="middle" fontSize={19} fontWeight={700} fill="#fff">
-                {p.n}
-              </text>
-              <Label x={x + p.label[0]} y={y + p.label[1]} a={p.label[2]} top={p.name} bottom={p.pinyin} />
-            </g>
-          );
-        })}
-        {(Object.keys(HOTELS) as HotelKey[]).map((k) => {
-          const h = HOTELS[k],
-            x = mx(h.lngLat[0]),
-            y = my(h.lngLat[1]),
-            on = k === selected,
-            o = HOTEL_LABEL[k];
-          return (
-            <g key={k} opacity={on ? 1 : 0.8}>
-              <circle cx={x} cy={y} r={on ? 26 : 17} fill="#a3221b" stroke="#fff" strokeWidth={4} />
-              <text x={x} y={y + (on ? 10 : 7)} textAnchor="middle" fontSize={on ? 27 : 19} fontWeight={700} fill="#fff">
-                H
-              </text>
-              <Label x={x + o[0]} y={y + o[1]} a={o[2]} top={h.name + (on ? " (ที่เลือก)" : "")} bottom={h.pinyin} size={on ? 27 : 22} color="#a3221b" />
-            </g>
-          );
-        })}
-      </svg>
     </div>
   );
 }

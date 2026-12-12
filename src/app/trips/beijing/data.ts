@@ -160,21 +160,30 @@ export type Area = {
   label: [number, number, "start" | "middle" | "end"];
   about: string;
   eat?: string;
+  photo: { src: string; credit: string; href: string };
 };
 
 export const AREAS: Area[] = [
-  { n: 2, name: "ซานหลี่ถุน ไท่กู่หลี่", pinyin: "Sānlǐtún Tàigǔlǐ 三里屯太古里", lngLat: [116.4545, 39.9365], label: [-26, 4, "end"], about: "ห้างแบบเปิดโล่ง แบรนด์ดัง ร้านอาหารนานาชาติ บาร์ และคราฟต์เบียร์", eat: "หม้อไฟไห่ตี้เลา · บาร์ · บรันช์" },
-  { n: 3, name: "กุ่ยเจีย ถนนผี", pinyin: "Guǐjiē 簋街", lngLat: [116.424, 39.9405], label: [-26, -34, "end"], about: "ถนนร้านอาหารยาวเกือบ 1 กม. โคมแดงเต็มถนน เปิดถึงดึก เหมาะกับแก๊งใหญ่", eat: "กุ้งเครย์ฟิชหม่าล่า (ร้าน Hu Da 胡大 คิวยาว)" },
-  { n: 4, name: "หนานหลัวกู่เซี่ยง", pinyin: "Nánluógǔxiàng 南锣鼓巷", lngLat: [116.4035, 39.937], label: [0, 46, "middle"], about: "ซอยหูท่งที่กลายเป็นถนนคนเดิน คาเฟ่ ร้านเล็กๆ", eat: "สตรีทฟู้ด · โยเกิร์ตปักกิ่ง" },
-  { n: 5, name: "โฮ่วไห่ / สือช่าไห่", pinyin: "Hòuhǎi 后海 · Shíchàhǎi 什刹海", lngLat: [116.386, 39.9405], label: [-26, -26, "end"], about: "ลานสเก็ตน้ำแข็งหน้าหนาว บาร์ริมทะเลสาบตอนกลางคืน", eat: "บาร์ริมทะเลสาบ" },
-  { n: 6, name: "เขาจิ่งซาน", pinyin: "Jǐngshān 景山", lngLat: [116.3965, 39.9245], label: [-26, -8, "end"], about: "เดินขึ้น 10 นาที เห็นหลังคาพระราชวังทั้งหมด" },
-  { n: 7, name: "พระราชวังต้องห้าม", pinyin: "Gùgōng 故宫", lngLat: [116.397, 39.9165], label: [-26, 8, "end"], about: "เดินผ่านแกนกลาง 1.5–2 ชม. ต้องจองล่วงหน้า" },
-  { n: 8, name: "จัตุรัสเทียนอันเหมิน", pinyin: "Tiān'ānmén 天安门", lngLat: [116.3975, 39.9055], label: [-26, 8, "end"], about: "จัตุรัสหน้าพระราชวัง มีจุดตรวจ พกพาสปอร์ต" },
-  { n: 9, name: "ถนนหวังฝูจิ่ง", pinyin: "Wángfǔjǐng 王府井", lngLat: [116.4105, 39.9135], label: [26, -12, "start"], about: "ถนนช้อปปิ้งสายหลัก ใกล้พระราชวัง", eat: "เป็ดปักกิ่ง Siji Minfu (กดคิวในแอป)" },
-  { n: 10, name: "เฉียนเหมิน / ต้าซื่อหลาน", pinyin: "Qiánmén 前门 · Dàshílàn 大栅栏", lngLat: [116.3955, 39.8965], label: [26, -8, "start"], about: "ถนนคนเดินแบบเก่า คืนเทศกาลโคมไฟคนแน่น", eat: "บัวลอยหยวนเซียว · ของกินพื้นเมือง" },
-  { n: 11, name: "ห้าง SKP / กั๋วเม่า", pinyin: "Guómào 国贸", lngLat: [116.4812, 39.9093], label: [0, 46, "middle"], about: "ห้างหรู SKP-S ตกแต่งแปลกตา แท็กซี่จากซานหลี่ถุน 10 นาที", eat: "ฟู้ดฮอลล์" },
-  { n: 12, name: "798 Art District", pinyin: "Qījiǔbā 798艺术区", lngLat: [116.4955, 39.984], label: [0, 48, "middle"], about: "แกลเลอรีกับคาเฟ่ในโรงงานเก่า อยู่ทางผ่านจากกำแพงเมืองจีน", eat: "คาเฟ่" },
-  { n: 13, name: "สนามกีฬารังนก", pinyin: "Niǎocháo 鸟巢", lngLat: [116.3965, 39.9915], label: [26, -8, "start"], about: "ตัวเลือกเสริม ถ่ายรูปตอนเปิดไฟกลางคืน" },
+  { n: 2, name: "ซานหลี่ถุน ไท่กู่หลี่", pinyin: "Sānlǐtún Tàigǔlǐ 三里屯太古里", lngLat: [116.4545, 39.9365], label: [-26, 4, "end"], about: "ห้างแบบเปิดโล่ง แบรนด์ดัง ร้านอาหารนานาชาติ บาร์ และคราฟต์เบียร์", eat: "หม้อไฟไห่ตี้เลา · บาร์ · บรันช์", photo: {src: "/trips/beijing/sanlitun-1.jpg", credit: "Charlie fong · CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:West_Zone_of_Taikoo_Li_Sanlitun_Beijing_(cropped).jpg"} },
+  { n: 3, name: "กุ่ยเจีย ถนนผี", pinyin: "Guǐjiē 簋街", lngLat: [116.424, 39.9405], label: [-26, -34, "end"], about: "ถนนร้านอาหารยาวเกือบ 1 กม. โคมแดงเต็มถนน เปิดถึงดึก เหมาะกับแก๊งใหญ่", eat: "กุ้งเครย์ฟิชหม่าล่า (ร้าน Hu Da 胡大 คิวยาว)", photo: {src: "/trips/beijing/guijie-1.jpg", credit: "N509FZ · CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:Guijie_at_night_(20201011185902).jpg"} },
+  { n: 4, name: "หนานหลัวกู่เซี่ยง", pinyin: "Nánluógǔxiàng 南锣鼓巷", lngLat: [116.4035, 39.937], label: [0, 46, "middle"], about: "ซอยหูท่งที่กลายเป็นถนนคนเดิน คาเฟ่ ร้านเล็กๆ", eat: "สตรีทฟู้ด · โยเกิร์ตปักกิ่ง", photo: {src: "/trips/beijing/nanluo-1.jpg", credit: "EditQ · CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:Nanluogu_Xiang_1.jpg"} },
+  { n: 5, name: "โฮ่วไห่ / สือช่าไห่", pinyin: "Hòuhǎi 后海 · Shíchàhǎi 什刹海", lngLat: [116.386, 39.9405], label: [-26, -26, "end"], about: "ลานสเก็ตน้ำแข็งหน้าหนาว บาร์ริมทะเลสาบตอนกลางคืน", eat: "บาร์ริมทะเลสาบ", photo: {src: "/trips/beijing/houhai-1.jpg", credit: "EditQ · CC0", href: "https://commons.wikimedia.org/wiki/File:Houhai_Lake_in_winter_5.jpg"} },
+  { n: 6, name: "เขาจิ่งซาน", pinyin: "Jǐngshān 景山", lngLat: [116.3965, 39.9245], label: [-26, -8, "end"], about: "เดินขึ้น 10 นาที เห็นหลังคาพระราชวังทั้งหมด", photo: {src: "/trips/beijing/palace-1.jpg", credit: "N509FZ · CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:Forbidden_City_after_snow_(20200106114634).jpg"} },
+  { n: 7, name: "พระราชวังต้องห้าม", pinyin: "Gùgōng 故宫", lngLat: [116.397, 39.9165], label: [-26, 8, "end"], about: "เดินผ่านแกนกลาง 1.5–2 ชม. ต้องจองล่วงหน้า", photo: {src: "/trips/beijing/palace-3.jpg", credit: "·˙·ChinaUli2010·.· · CC BY 3.0", href: "https://commons.wikimedia.org/wiki/File:%C2%B7%CB%99%C2%B7ChinaUli2010%C2%B7.%C2%B7_Beijing_-_Snow_in_the_Forbidden_Town_-_panoramio_(38).jpg"} },
+  { n: 8, name: "จัตุรัสเทียนอันเหมิน", pinyin: "Tiān'ānmén 天安门", lngLat: [116.3975, 39.9055], label: [-26, 8, "end"], about: "จัตุรัสหน้าพระราชวัง มีจุดตรวจ พกพาสปอร์ต", photo: {src: "/trips/beijing/area-8.jpg", credit: "Nacaru · CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:Tiananmen_gate_Chinese_New_Year.jpg"} },
+  { n: 9, name: "ถนนหวังฝูจิ่ง", pinyin: "Wángfǔjǐng 王府井", lngLat: [116.4105, 39.9135], label: [26, -12, "start"], about: "ถนนช้อปปิ้งสายหลัก ใกล้พระราชวัง", eat: "เป็ดปักกิ่ง Siji Minfu (กดคิวในแอป)", photo: {src: "/trips/beijing/area-9.jpg", credit: "Benlisquare · CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:Wangfujing_at_night,_January_2025.jpg"} },
+  { n: 10, name: "เฉียนเหมิน / ต้าซื่อหลาน", pinyin: "Qiánmén 前门 · Dàshílàn 大栅栏", lngLat: [116.3955, 39.8965], label: [26, -8, "start"], about: "ถนนคนเดินแบบเก่า คืนเทศกาลโคมไฟคนแน่น", eat: "บัวลอยหยวนเซียว · ของกินพื้นเมือง", photo: {src: "/trips/beijing/qianmen-1.jpg", credit: "Zheng sun · CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:201902_Qianmen_Street_in_snow.jpg"} },
+  { n: 11, name: "ห้าง SKP / กั๋วเม่า", pinyin: "Guómào 国贸", lngLat: [116.4812, 39.9093], label: [0, 46, "middle"], about: "ห้างหรู SKP-S ตกแต่งแปลกตา แท็กซี่จากซานหลี่ถุน 10 นาที", eat: "ฟู้ดฮอลล์", photo: {src: "/trips/beijing/area-11.jpg", credit: "N509FZ · CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:China_World_Trade_Center_(20170823113710).jpg"} },
+  { n: 12, name: "798 Art District", pinyin: "Qījiǔbā 798艺术区", lngLat: [116.4955, 39.984], label: [0, 48, "middle"], about: "แกลเลอรีกับคาเฟ่ในโรงงานเก่า อยู่ทางผ่านจากกำแพงเมืองจีน", eat: "คาเฟ่", photo: {src: "/trips/beijing/798-1.jpg", credit: "Immanuel Giel · CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:Graffito_in_798_Art_Zone_22.JPG"} },
+  { n: 13, name: "สนามกีฬารังนก", pinyin: "Niǎocháo 鸟巢", lngLat: [116.3965, 39.9915], label: [26, -8, "start"], about: "ตัวเลือกเสริม ถ่ายรูปตอนเปิดไฟกลางคืน", photo: {src: "/trips/beijing/area-13.jpg", credit: "Another Believer · CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:Beijing_National_Stadium_in_November_2016.jpg"} },
+];
+
+// Places outside the city centre, shown when the map is zoomed out.
+export const FAR: { name: string; pinyin: string; lngLat: [number, number]; kind: "spot" | "air"; photo?: string }[] = [
+  { name: "กำแพงเมืองจีน มู่เถียนอวี้", pinyin: "Mùtiányù 慕田峪 · รถตู้ราว 1.5 ชม.", lngLat: [116.5636, 40.4318], kind: "spot", photo: "/trips/beijing/wall-1.jpg" },
+  { name: "Universal Beijing", pinyin: "Huánqiú Yǐngchéng 环球影城 · รถไฟใต้ดินราว 1 ชม.", lngLat: [116.6815, 39.8553], kind: "spot", photo: "/trips/beijing/universal-1.jpg" },
+  { name: "สนามบิน PEK", pinyin: "Shǒudū Jīchǎng 首都机场 · การบินไทย, Air China", lngLat: [116.603, 40.072], kind: "air" },
+  { name: "สนามบินต้าซิง PKX", pinyin: "Dàxīng Jīchǎng 大兴机场 · China Eastern", lngLat: [116.4106, 39.5098], kind: "air" },
 ];
 
 export const HOTEL_LABEL: Record<HotelKey, [number, number, "start" | "middle" | "end"]> = {

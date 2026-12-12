@@ -107,9 +107,6 @@
   border: 1px solid var(--line); background: var(--surface); font-weight: 600; font-size: 15px; text-decoration: none;
 }
 .ext:hover { border-color: var(--red); }
-.why { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0 14px; }
-.why summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
-.why p { padding-bottom: 12px; font-size: 14.5px; color: var(--muted); }
 .seg { display: flex; flex-wrap: wrap; gap: 8px; }
 .seg label {
   position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; cursor: pointer;
@@ -129,20 +126,63 @@
 .total small { color: var(--muted); font-size: 13px; }
 
 /* ---------- map ---------- */
-.mapBox {
-  margin-inline: calc(-1 * var(--pad)); overflow: auto; max-height: 72svh; overscroll-behavior: contain;
-  border-block: 1px solid var(--line); background: #efe9df; -webkit-overflow-scrolling: touch;
+.mapWrap { display: grid; gap: 10px; }
+.map {
+  position: relative; height: clamp(360px, 62svh, 560px); border-radius: 18px; overflow: hidden;
+  border: 1px solid var(--line); background: #e8e4dc; isolation: isolate;
 }
-@media (min-width: 760px) { .mapBox { margin-inline: 0; border: 1px solid var(--line); border-radius: 16px; max-height: none; } }
-.mapSvg { display: block; width: max(100%, 960px); height: auto; font-family: var(--f-body); }
-.halo { stroke: #fff; stroke-width: 7px; paint-order: stroke; stroke-linejoin: round; }
+@media (min-width: 760px) { .map { height: 600px; } }
+.mapFail { position: absolute; inset: 0; display: grid; place-items: center; color: #555; }
+/* pins */
+.mPhoto, .mHotel, .mAir { all: unset; position: relative; display: grid; place-items: center; cursor: pointer; }
+.mPhoto { width: 42px; height: 42px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.35); background: #fff; }
+.mPhoto img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+.mPhoto i { position: absolute; right: -6px; top: -6px; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 999px; background: #1f2933; color: #fff; font: 700 11px/20px var(--f-mono); font-style: normal; text-align: center; border: 2px solid #fff; }
+.mHotel { width: 32px; height: 32px; border-radius: 10px; background: #d63f7c; color: #fff; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.3); opacity: .85; }
+.mHotelOn { width: 42px; height: 42px; background: #c62828; opacity: 1; z-index: 2; }
+.mAir { width: 30px; height: 30px; border-radius: 50%; background: #2a6fd6; color: #fff; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.3); }
+.mPhoto:focus-visible, .mHotel:focus-visible, .mAir:focus-visible { outline: 3px solid #1f6feb; outline-offset: 2px; }
+.mLabel {
+  position: absolute; left: calc(100% + 6px); top: 50%; transform: translateY(-50%);
+  display: none; width: max-content; max-width: 160px; text-align: left; pointer-events: none;
+  text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff;
+}
+.mLabel b { display: block; font: 700 13px/1.25 var(--f-body); color: #1d2a24; }
+.mLabel small { display: block; font: 500 11px/1.25 var(--f-body); color: #5b625f; }
+.mHotel .mLabel b { color: #b0245a; }
+.mHotelOn .mLabel b { color: #c62828; }
+.mAir .mLabel b { color: #1f5fa8; }
+.mapZoomed .mLabel { display: block; }
+.mAir .mLabel { display: block; }
+/* popup */
+.map :global(.maplibregl-popup-content) { padding: 0; border-radius: 14px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+.map :global(.maplibregl-popup-close-button) { width: 32px; height: 32px; font-size: 20px; color: #fff; background: rgba(0,0,0,.45); border-radius: 0 14px 0 10px; z-index: 1; }
+.pop { display: grid; gap: 2px; color: #1d2a24; font-family: var(--f-body); padding-bottom: 12px; }
+.pop img { width: 100%; height: 120px; object-fit: cover; display: block; margin-bottom: 8px; }
+.pop b { font-size: 14.5px; padding: 0 12px; padding-right: 36px; }
+.pop img + b { padding-right: 12px; }
+.pop small { color: #5b625f; font-size: 12px; padding: 0 12px; }
+.pop p { margin: 4px 0 0 !important; font-size: 13px; line-height: 1.45; padding: 0 12px; }
+.popEat { color: #b3261e; font-weight: 600; }
+.map :global(.maplibregl-ctrl-group button) { width: 36px; height: 36px; }
+.map :global(.maplibregl-cooperative-gesture-screen) { font-family: var(--f-body); font-size: 16px; }
+
+/* numbered places with photos */
 .areas { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; }
 @media (min-width: 760px) { .areas { grid-template-columns: 1fr 1fr; } }
-.areas li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
-.areas h3 { font-size: 16.5px !important; }
-.areas h3 small { display: block; color: var(--muted); font-weight: 400; font-size: 13px; }
-.areas p { font-size: 14.5px; margin-top: 4px !important; }
-.pin { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--bg); font: 700 13px/1 var(--f-mono); }
+.areas li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 10px; align-items: start; }
+.areaBtn { all: unset; position: relative; display: block; cursor: pointer; border-radius: 12px; overflow: hidden; }
+.areaBtn:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.areaImg { display: block; width: 112px; height: 84px; object-fit: cover; }
+.areaBtn .pin { position: absolute; left: 6px; top: 6px; border: 2px solid #fff; }
+.areaText { display: grid; gap: 3px; align-content: start; padding-top: 2px; }
+.areas h3 { font-size: 16px !important; }
+.areas h3 small { display: block; color: var(--muted); font-weight: 400; font-size: 12.5px; }
+.areas p { font-size: 14px; }
+.onMap { all: unset; justify-self: start; margin-top: 4px; min-height: 32px; display: inline-flex; align-items: center; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); font-size: 13px; font-weight: 600; color: var(--red); cursor: pointer; }
+.onMap:hover { border-color: var(--red); }
+.onMap:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.pin { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #1f2933; color: #fff; font: 700 12px/1 var(--f-mono); }
 .eat { color: var(--red); font-weight: 600; }
 
 /* ---------- plan ---------- */
