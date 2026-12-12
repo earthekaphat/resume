@@ -38,7 +38,7 @@ export const TRIPS: Trip[] = [
     dates: "19–23 Feb 2027",
     days: 5,
     summary: "Makha Bucha long weekend with friends: Universal, the Great Wall at Mutianyu, and night food streets instead of temples.",
-    href: "/beijing.html",
+    href: "/trips/beijing",
     cover: {
       src: "/trips/beijing.jpg",
       credit: "Lloyd Tudor · CC BY-SA 4.0",

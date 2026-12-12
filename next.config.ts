@@ -9,7 +9,11 @@ const nextConfig: NextConfig = {
   },
   // The gift-swap day finder moved to a shorter link.
   async redirects() {
-    return [{ source: "/hangout", destination: "/xmas", permanent: false }];
+    return [
+      { source: "/hangout", destination: "/xmas", permanent: false },
+      // The Beijing plan started as a static page; it now lives at /trips/beijing.
+      { source: "/beijing.html", destination: "/trips/beijing", permanent: true },
+    ];
   },
 };
 
