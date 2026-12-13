@@ -285,3 +285,5 @@
 .totLine { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .totSmall { font: 700 18px/1.3 var(--f-display) !important; color: var(--ink, inherit) !important; }
 .totGrand { border-top: 1px solid var(--line); padding-top: 8px; }
+.optOff { opacity: .45; }
+.optOff .opt { cursor: not-allowed; }

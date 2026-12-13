@@ -41,6 +41,10 @@ export type Hotel = {
   area: string;
   // Room total for 4 nights, keyed by check-in date, 3 people per room.
   price: Record<string, number>;
+  // Cheapest twin (2 single beds) room, same keys. Checked for 20–24 Feb.
+  room2: { price: Record<string, number>; room: string };
+  // Only some hotels have a room that sleeps 4.
+  room4?: { price: Record<string, number>; room: string };
   lngLat: [number, number];
   pinyin: string;
 };
@@ -122,6 +126,7 @@ export const HOTELS: Record<HotelKey, Hotel> = {
     room: "ห้องแฟมิลี่ 26–28 ตร.ม. · ควีน + เดี่ยว · รวมอาหารเช้า 1 ที่",
     area: "สถานี Jinyu Hutong สาย 8 · 100 ม. · ถนนหวังฝูจิ่งไม่ถึง 100 ม.",
     price: { "2027-02-19": 16732, "2027-02-20": 16732 },
+    room2: { price: { "2027-02-19": 13947, "2027-02-20": 13947 }, room: "ห้องเตียงแฝด 16–23 ตร.ม. · เตียงเดี่ยว 2 เตียง · ไม่มีหน้าต่าง" },
     lngLat: [116.4129, 39.9157],
     pinyin: "Jīnyú Hútòng 金鱼胡同",
   },
@@ -136,6 +141,8 @@ export const HOTELS: Record<HotelKey, Hotel> = {
     room: "ห้องแฟมิลี่ 36 ตร.ม. · เตียงใหญ่ + โซฟาเบด · ไม่มีหน้าต่าง (สวีทมีหน้าต่างแพงขึ้นราว 3,000)",
     area: "สถานี Tian'anmen East สาย 1 · 490 ม. · ถนนหวังฝูจิ่ง 410 ม.",
     price: { "2027-02-19": 17579, "2027-02-20": 17579 },
+    room2: { price: { "2027-02-19": 13181, "2027-02-20": 13181 }, room: "ห้องเตียงแฝด 18 ตร.ม. · เตียงเดี่ยว 2 เตียง" },
+    room4: { price: { "2027-02-19": 25915, "2027-02-20": 25915 }, room: "ห้องสำหรับ 4 คน 40 ตร.ม. · 4 เตียง · มีหน้าต่าง" },
     lngLat: [116.4057, 39.9099],
     pinyin: "Tiān'ānmén Dōng 天安门东",
   },
@@ -150,6 +157,7 @@ export const HOTELS: Record<HotelKey, Hotel> = {
     room: "ห้องสำหรับ 3 คน (ดูขนาดห้องในลิงก์)",
     area: "สถานี Tuanjiehu สาย 10 · 500 ม. · ย่านซานหลี่ถุน 520 ม.",
     price: { "2027-02-19": 12862, "2027-02-20": 12862 },
+    room2: { price: { "2027-02-19": 9685, "2027-02-20": 9685 }, room: "ห้องสมาร์ทบิสสิเนส 18–23 ตร.ม. · เตียงเดี่ยว 2 เตียง · มีหน้าต่าง" },
     lngLat: [116.4657, 39.9365],
     pinyin: "Tuánjiéhú 团结湖",
   },
@@ -164,6 +172,8 @@ export const HOTELS: Record<HotelKey, Hotel> = {
     room: "ห้องสำหรับ 3 คน (ดูขนาดห้องในลิงก์)",
     area: "สถานี Tuanjiehu สาย 10 · 450 ม. · เดินไปไท่กู่หลี่ได้",
     price: { "2027-02-19": 15724, "2027-02-20": 15724 },
+    room2: { price: { "2027-02-19": 13250, "2027-02-20": 13250 }, room: "ซีเล็คท์สมาร์ท 24–26 ตร.ม. · เตียงเดี่ยว 2 เตียง" },
+    room4: { price: { "2027-02-19": 15724, "2027-02-20": 15724 }, room: "ลอฟท์ดูเพล็กซ์ 2 ชั้น 42–45 ตร.ม. · ควีน 2 เตียง" },
     lngLat: [116.4565, 39.9307],
     pinyin: "Sānlǐtún 三里屯",
   },
@@ -178,6 +188,7 @@ export const HOTELS: Record<HotelKey, Hotel> = {
     room: "ห้องแฟมิลี่ 25–28 ตร.ม. · เตียงใหญ่ + เดี่ยว",
     area: "สถานี Dongzhimen สาย 2, 13 · 420 ม. · มีรถไฟตรงไปสนามบิน PEK",
     price: { "2027-02-19": 13472, "2027-02-20": 12701 },
+    room2: { price: { "2027-02-19": 11685, "2027-02-20": 10938 }, room: "ห้อง 2 เตียง 22–24 ตร.ม. · เตียงเดี่ยว 2 เตียง · ไม่มีหน้าต่าง" },
     lngLat: [116.4401, 39.9408],
     pinyin: "Dōngzhímén 东直门",
   },
@@ -192,6 +203,7 @@ export const HOTELS: Record<HotelKey, Hotel> = {
     room: "ห้องแฟมิลี่ 20–28 ตร.ม.",
     area: "สถานี Chaoyangmen สาย 2, 6 · 260 ม. · หวังฝูจิ่งราว 2 กม.",
     price: { "2027-02-19": 13885, "2027-02-20": 14052 },
+    room2: { price: { "2027-02-19": 11038, "2027-02-20": 11038 }, room: "ห้อง 2 เตียง 20 ตร.ม. · เตียงเดี่ยว 2 เตียง · มีหน้าต่าง" },
     lngLat: [116.4283, 39.9241],
     pinyin: "Cháoyángmén 朝阳门",
   },
@@ -206,6 +218,7 @@ export const HOTELS: Record<HotelKey, Hotel> = {
     room: "ห้องธุรกิจ · เตียงใหญ่ 1 + เตียงเดี่ยว 1",
     area: "ติดสถานี Jinsong สาย 10 · ใกล้กั๋วเม่า นั่งไปซานหลี่ถุนไม่กี่สถานี",
     price: { "2027-02-19": 8758, "2027-02-20": 8758 },
+    room2: { price: { "2027-02-19": 7060, "2027-02-20": 7060 }, room: "ห้อง 2 เตียง 20–22 ตร.ม. · เตียงเดี่ยว 2 เตียง" },
     lngLat: [116.4624, 39.8839],
     pinyin: "Jìnsōng 劲松",
   },
@@ -220,6 +233,8 @@ export const HOTELS: Record<HotelKey, Hotel> = {
     room: "ห้องแฟมิลี่ 21–26 ตร.ม. · ควีน + เดี่ยว",
     area: "สถานี Songjiazhuang สาย 5, 10 · 500 ม. · สาย 5 ตรงไปตงตาน/หวังฝูจิ่ง",
     price: { "2027-02-19": 8787, "2027-02-20": 8787 },
+    room2: { price: { "2027-02-19": 6964, "2027-02-20": 6964 }, room: "Superior Twin 22–25 ตร.ม. · เตียงเดี่ยว 2 เตียง" },
+    room4: { price: { "2027-02-19": 10248, "2027-02-20": 10248 }, room: "ห้องดูเพล็กซ์ 2 ชั้น 35–50 ตร.ม. · ควีน 2 เตียง" },
     lngLat: [116.4244, 39.8434],
     pinyin: "Sòngjiāzhuāng 宋家庄",
   },
@@ -234,10 +249,29 @@ export const OTHER_COSTS: [string, number][] = [
   ["พระราชวังต้องห้าม จิ่งซาน พระราชวังฤดูร้อน และอื่นๆ", 700],
 ];
 
-export const rooms = (pax: number) => Math.ceil(pax / 3);
-export const hotelPerHead = (h: Hotel, f: Flight, pax: number) => (h.price[f.checkIn] * rooms(pax)) / pax;
-export const hotelLink = (h: Hotel, f: Flight) =>
-  `https://th.trip.com/hotels/beijing-hotel-detail-${h.tripId}/${h.tripSlug}/?checkIn=${f.checkIn}&checkOut=${f.checkOut}&adult=3&crn=1&curr=THB`;
+export type RoomSize = 2 | 3 | 4;
+
+// How the group splits into rooms, e.g. 8 people at 3 a room = 3 + 3 + 2.
+export const roomSplit = (pax: number, size: RoomSize): number[] => {
+  const out: number[] = [];
+  let left = pax;
+  while (left > 0) {
+    const n = Math.min(size, left);
+    out.push(n === 1 ? 2 : n);
+    left -= n;
+  }
+  return out;
+};
+export const rooms = (pax: number, size: RoomSize = 3) => roomSplit(pax, size).length;
+export const hasSize = (h: Hotel, n: number) => n !== 4 || !!h.room4;
+export const roomPrice = (h: Hotel, n: number, checkIn: string) =>
+  n === 2 ? h.room2.price[checkIn] : n === 4 && h.room4 ? h.room4.price[checkIn] : h.price[checkIn];
+export const roomText = (h: Hotel, size: RoomSize) => (size === 2 ? h.room2.room : size === 4 ? (h.room4?.room ?? "ไม่มีห้อง 4 คน") : h.room);
+export const hotelTotal = (h: Hotel, f: Flight, pax: number, size: RoomSize) =>
+  roomSplit(pax, size).reduce((a, n) => a + roomPrice(h, n, f.checkIn), 0);
+export const hotelPerHead = (h: Hotel, f: Flight, pax: number, size: RoomSize = 3) => hotelTotal(h, f, pax, size) / pax;
+export const hotelLink = (h: Hotel, f: Flight, size: RoomSize = 3) =>
+  `https://th.trip.com/hotels/beijing-hotel-detail-${h.tripId}/${h.tripSlug}/?checkIn=${f.checkIn}&checkOut=${f.checkOut}&adult=${size}&crn=1&curr=THB`;
 
 export const SPOTS: { key: string; name: string; pinyin: string; blurb: string; highlights?: string[] }[] = [
   {

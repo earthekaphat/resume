@@ -17,7 +17,11 @@ import {
   TODO,
   hotelLink,
   hotelPerHead,
-  rooms,
+  hasSize,
+  roomPrice,
+  roomSplit,
+  roomText,
+  type RoomSize,
   type FlightKey,
   type HotelKey,
 } from "./data";
@@ -40,12 +44,14 @@ export function BeijingTrip() {
   const [fl, setFl] = useState<FlightKey>("mu");
   const [ht, setHt] = useState<HotelKey>("homeinn");
   const [pax, setPax] = useState(6);
+  const [size, setSize] = useState<RoomSize>(3);
   const [open, setOpen] = useState<string | null>(null);
   const [focus, setFocus] = useState<MapFocus>(null);
 
   const flight = FLIGHTS[fl];
   const hotel = HOTELS[ht];
-  const hotelHead = hotelPerHead(hotel, flight, pax);
+  const hotelHead = hotelPerHead(hotel, flight, pax, size);
+  const split = roomSplit(pax, size);
   const fixedHead = flight.price + hotelHead;
   const perHead = fixedHead + OTHER_SUM;
   const perHeadRounded = Math.round(perHead / 100) * 100;
@@ -168,8 +174,32 @@ export function BeijingTrip() {
         </div>
 
         <h3 className={s.step}>
-          <span>2</span>โรงแรม <small>ห้องละ 3 คน</small>
+          <span>2</span>โรงแรม
         </h3>
+        <div className={s.seg} role="radiogroup" aria-label="นอนห้องละกี่คน">
+          {([2, 3, 4] as RoomSize[]).map((n) => (
+            <label key={n}>
+              <input
+                type="radio"
+                name="size"
+                checked={size === n}
+                onChange={() => {
+                  setSize(n);
+                  if (!hasSize(HOTELS[ht], n)) setHt("truego");
+                }}
+              />
+              ห้องละ {n} คน
+            </label>
+          ))}
+        </div>
+        <p className={s.note}>
+          {size === 2
+            ? "ห้อง 2 คนเลือกแบบเตียงเดี่ยว 2 เตียงให้ แพงกว่าห้อง 3 คนต่อหัวราว 15–35%"
+            : size === 4
+              ? "ห้อง 4 คนมีแค่ 3 โรงแรม ส่วนใหญ่เป็นห้องดูเพล็กซ์ 2 ชั้น เตียงควีน 2 เตียง (นอนเตียงละ 2 คน)"
+              : "ห้องแฟมิลี่ 3 คน ส่วนใหญ่เป็นเตียงใหญ่ 1 + เตียงเดี่ยว 1"}
+          {pax % size !== 0 ? ` · ${pax} คนแบ่งเป็นห้อง ${split.join(" + ")} คน` : ""}
+        </p>
         <div role="radiogroup" aria-label="เลือกโรงแรม">
           {HOTEL_GROUPS.map((g) => (
             <section key={g.key} className={s.hGroup}>
@@ -181,10 +211,11 @@ export function BeijingTrip() {
                   .filter((k) => HOTELS[k].group === g.key)
                   .map((k) => {
                     const v = HOTELS[k];
+                    const ok = hasSize(v, size);
                     return (
-                      <div key={k} className={s.optWrap}>
+                      <div key={k} className={`${s.optWrap} ${ok ? "" : s.optOff}`}>
                         <label className={s.opt}>
-                          <input type="radio" name="ht" checked={ht === k} onChange={() => setHt(k)} />
+                          <input type="radio" name="ht" checked={ht === k} disabled={!ok} onChange={() => setHt(k)} />
                           <span className={v.best ? s.tag : s.tagAlt}>
                             {v.best ? "⭐ " : ""}
                             {v.tag}
@@ -192,10 +223,10 @@ export function BeijingTrip() {
                           <b className={s.optName}>{v.name}</b>
                           <span className={s.optDates}>★ {v.rating}</span>
                           <span className={s.ln}>{v.area}</span>
-                          <span className={s.ln}>{v.room}</span>
-                          <span className={s.price}>{fmt(hotelPerHead(v, flight, pax))} บาท/คน · 4 คืน</span>
+                          <span className={s.ln}>{roomText(v, size)}</span>
+                          <span className={s.price}>{ok ? `${fmt(hotelPerHead(v, flight, pax, size))} บาท/คน · 4 คืน` : "ไม่มีห้อง 4 คน"}</span>
                         </label>
-                        <a className={s.ext} href={hotelLink(v, flight)} target="_blank" rel="noopener noreferrer">
+                        <a className={s.ext} href={hotelLink(v, flight, size)} target="_blank" rel="noopener noreferrer">
                           ดูรูปโรงแรมบน Trip.com ↗
                         </a>
                       </div>
@@ -214,7 +245,7 @@ export function BeijingTrip() {
           {[6, 8].map((n) => (
             <label key={n}>
               <input type="radio" name="pax" checked={pax === n} onChange={() => setPax(n)} />
-              {n} คน ({rooms(n)} ห้อง)
+              {n} คน ({roomSplit(n, size).length} ห้อง)
             </label>
           ))}
         </div>
@@ -235,7 +266,10 @@ export function BeijingTrip() {
                 </tr>
                 <tr>
                   <td>
-                    โรงแรม 4 คืน ({fmt(hotel.price[flight.checkIn])} บาท/ห้อง, {rooms(pax)} ห้อง หาร {pax})
+                    โรงแรม 4 คืน ({[...new Set(split)]
+                      .map((n) => `ห้อง ${n} คน ${fmt(roomPrice(hotel, n, flight.checkIn))} × ${split.filter((x) => x === n).length}`)
+                      .join(" + ")}{" "}
+                    หาร {pax})
                   </td>
                   <td>{fmt(hotelHead)}</td>
                 </tr>
