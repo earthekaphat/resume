@@ -318,7 +318,7 @@ export function BeijingTrip() {
 
       <section id="map" className={s.section}>
         <h2 className={s.h2}>แผนที่</h2>
-        <p className={s.sub}>รูปกลมคือที่เที่ยว เลขตรงกับรายการด้านล่าง ไอคอนเตียงคือโรงแรม (ตัวที่เลือกเป็นสีแดง) แตะหมุดเพื่อดูรายละเอียด บนมือถือใช้สองนิ้วเลื่อนแผนที่</p>
+        <p className={s.sub}>รูปกลมคือที่เที่ยว เลขตรงกับการ์ดใต้แผนที่ (ปัดซ้ายขวาบนมือถือ) ไอคอนเตียงคือโรงแรม (ตัวที่เลือกเป็นสีแดง) แตะหมุดเพื่อดูรายละเอียด บนมือถือใช้สองนิ้วเลื่อนแผนที่</p>
         <TripMap selected={ht} focus={focus} />
         <ol className={s.areas}>
           {AREAS.map((a) => (
@@ -334,7 +334,7 @@ export function BeijingTrip() {
                 <p>{a.about}</p>
                 {a.eat && <p className={s.eat}>กิน: {a.eat}</p>}
                 <button type="button" className={s.onMap} onClick={() => setFocus({ n: a.n, at: Date.now() })}>
-                  ดูบนแผนที่
+                  ดูบนแผนที่ →
                 </button>
               </div>
             </li>

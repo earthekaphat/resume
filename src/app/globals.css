@@ -937,3 +937,11 @@ span.hx-day__num { cursor: default; }
 .hx-me b { color: var(--accent); }
 .hx-me .btn { font-size: 13px; padding: 7px 12px; }
 @media (prefers-reduced-motion: reduce) { .hx-deco { animation: none; } }
+
+/* Trips grouped by status */
+.trips-group { display: grid; gap: 14px; margin-top: 8px; }
+.trips-group + .trips-group { margin-top: 36px; }
+.trips-group__title { margin: 0; display: flex; align-items: baseline; gap: 10px; font: 800 22px/1.2 var(--f-display); letter-spacing: -0.01em; }
+.trips-group__title .mono { font-size: 13px; font-weight: 400; color: var(--muted); }
+.trips-group--completed .trip { opacity: .72; }
+.trips-group--completed .trip:hover { opacity: 1; }
