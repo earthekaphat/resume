@@ -458,66 +458,66 @@ export const GALLERY: Record<string, Photo[]> = {
       "href": "https://commons.wikimedia.org/wiki/File:Central_square_of_Taikoo_Li_Sanlitun_South_(20200808171801).jpg"
     }
   ],
-  "798": [
+  "summer": [
     {
-      "src": "/trips/beijing/798-1.jpg",
+      "src": "/trips/beijing/summer-1.jpg",
       "w": 1100,
       "h": 825,
-      "taken": "ต.ค. 2014",
-      "winter": false,
-      "note": "",
-      "credit": "Immanuel Giel · CC BY-SA 4.0",
-      "href": "https://commons.wikimedia.org/wiki/File:Graffito_in_798_Art_Zone_22.JPG"
+      "taken": "ก.พ. 2021",
+      "winter": true,
+      "note": "ทะเลสาบคุนหมิงเป็นน้ำแข็ง มองเห็นเขาวั่นโซ่วซาน",
+      "credit": "钉钉 · CC BY-SA 4.0",
+      "href": "https://commons.wikimedia.org/wiki/File:Kunming_Lake_in_Winter.jpg"
     },
     {
-      "src": "/trips/beijing/798-2.jpg",
-      "w": 1100,
-      "h": 825,
-      "taken": "",
-      "winter": false,
-      "note": "",
-      "credit": "·˙·ChinaUli2010·.· · CC BY 3.0",
-      "href": "https://commons.wikimedia.org/wiki/File:%C2%B7%CB%99%C2%B7ChinaUli2010%C2%B7.%C2%B7_Beijing_-_798_Art-District,_Postman_-_panoramio.jpg"
-    },
-    {
-      "src": "/trips/beijing/798-3.jpg",
-      "w": 1100,
-      "h": 736,
-      "taken": "",
-      "winter": false,
-      "note": "",
-      "credit": "Leeluv · CC BY-SA 3.0",
-      "href": "https://commons.wikimedia.org/wiki/File:798-art-district_01.jpg"
-    },
-    {
-      "src": "/trips/beijing/798-4.jpg",
+      "src": "/trips/beijing/summer-2.jpg",
       "w": 1100,
       "h": 733,
-      "taken": "ก.ค. 2015",
-      "winter": false,
-      "note": "",
-      "credit": "James Cullin · CC BY-SA 4.0",
-      "href": "https://commons.wikimedia.org/wiki/File:798_Art_District_Wall_Painting.JPG"
+      "taken": "ม.ค. 2015",
+      "winter": true,
+      "note": "ลานน้ำแข็งบนทะเลสาบช่วงกลางฤดูหนาว",
+      "credit": "Lucas Vandroux · CC BY 2.0",
+      "href": "https://commons.wikimedia.org/wiki/File:Summer_Palace,_Beijing,_The_Iced_Kunming_Lake_-3_(16204961462).jpg"
     },
     {
-      "src": "/trips/beijing/798-5.jpg",
+      "src": "/trips/beijing/summer-3.jpg",
       "w": 1100,
       "h": 825,
-      "taken": "ต.ค. 2014",
-      "winter": false,
+      "taken": "ก.พ. 2010",
+      "winter": true,
       "note": "",
-      "credit": "Immanuel Giel · CC BY-SA 4.0",
-      "href": "https://commons.wikimedia.org/wiki/File:Sculpture_in_798_Art_Zone_09.JPG"
+      "credit": "Hyperactivething · CC BY-SA 3.0",
+      "href": "https://commons.wikimedia.org/wiki/File:Kunming_lake_longevity_hill_winter.jpg"
     },
     {
-      "src": "/trips/beijing/798-6.jpg",
+      "src": "/trips/beijing/summer-4.jpg",
       "w": 1100,
-      "h": 736,
-      "taken": "",
-      "winter": false,
+      "h": 825,
+      "taken": "ก.พ. 2013",
+      "winter": true,
       "note": "",
-      "credit": "Leeluv · CC BY-SA 3.0",
-      "href": "https://commons.wikimedia.org/wiki/File:Space-gallery_798-art-district.jpg"
+      "credit": "rheins · CC BY 3.0",
+      "href": "https://commons.wikimedia.org/wiki/File:%E5%86%B0%E5%B0%81%E6%98%86%E6%98%8E%E6%B9%96_-_Frozen_Kunming_Lake_-_2013.02_-_panoramio.jpg"
+    },
+    {
+      "src": "/trips/beijing/summer-5.jpg",
+      "w": 1100,
+      "h": 733,
+      "taken": "ธ.ค. 2007",
+      "winter": true,
+      "note": "หิมะตกในพระราชวังฤดูร้อน",
+      "credit": "Bridget Coila from New Orleans, USA · CC BY-SA 2.0",
+      "href": "https://commons.wikimedia.org/wiki/File:Snow_at_the_Summer_Palace_(2102996589).jpg"
+    },
+    {
+      "src": "/trips/beijing/summer-6.jpg",
+      "w": 1100,
+      "h": 733,
+      "taken": "ธ.ค. 2014",
+      "winter": true,
+      "note": "",
+      "credit": "Lucas Vandroux · CC BY 2.0",
+      "href": "https://commons.wikimedia.org/wiki/File:Summer_Palace,_Beijing-_Pavilion_of_Bright_Scenery_-3_(16179943946).jpg"
     }
   ]
 };

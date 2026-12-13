@@ -14,7 +14,7 @@ const CITY: LngLatBoundsLike = [
   [116.5, 39.995],
 ];
 const WIDE: LngLatBoundsLike = [
-  [116.38, 39.49],
+  [116.25, 39.49],
   [116.72, 40.45],
 ];
 
