@@ -46,7 +46,8 @@ export function BeijingTrip() {
   const flight = FLIGHTS[fl];
   const hotel = HOTELS[ht];
   const hotelHead = hotelPerHead(hotel, flight, pax);
-  const perHead = flight.price + hotelHead + OTHER_SUM;
+  const fixedHead = flight.price + hotelHead;
+  const perHead = fixedHead + OTHER_SUM;
   const perHeadRounded = Math.round(perHead / 100) * 100;
 
   // Keep the section tabs just under the site header, whatever height it wraps to.
@@ -79,7 +80,7 @@ export function BeijingTrip() {
           <dl className={s.facts}>
             <div>
               <dt>งบต่อคน</dt>
-              <dd>~26,700–32,600</dd>
+              <dd>~25,600–31,500</dd>
             </div>
             <div>
               <dt>ลางาน</dt>
@@ -125,6 +126,13 @@ export function BeijingTrip() {
                   <h3>{p.name}</h3>
                   <p className={s.py}>{p.pinyin}</p>
                   <p>{p.blurb}</p>
+                  {p.highlights && (
+                    <ul className={s.hl}>
+                      {p.highlights.map((h) => (
+                        <li key={h}>{h}</li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               </li>
             );
@@ -218,8 +226,11 @@ export function BeijingTrip() {
             </h3>
             <table className={s.sumTable}>
               <tbody>
+                <tr className={s.grpRow}>
+                  <th colSpan={2}>ก้อนที่ 1 · เครื่องบิน + ที่พัก</th>
+                </tr>
                 <tr>
-                  <td>ตั๋วไป-กลับ ({flight.source})</td>
+                  <td>ตั๋วไป-กลับ รวมกระเป๋า 23 กก. ({flight.source})</td>
                   <td>{fmt(flight.price)}</td>
                 </tr>
                 <tr>
@@ -228,23 +239,44 @@ export function BeijingTrip() {
                   </td>
                   <td>{fmt(hotelHead)}</td>
                 </tr>
+                <tr className={s.subRow}>
+                  <td>รวมเครื่องบิน + ที่พัก (จ่ายตอนจอง)</td>
+                  <td>{fmt(Math.round(fixedHead))}</td>
+                </tr>
+                <tr className={s.grpRow}>
+                  <th colSpan={2}>ก้อนที่ 2 · เที่ยว กิน เดินทาง</th>
+                </tr>
                 {OTHER_COSTS.map(([label, v]) => (
                   <tr key={label}>
                     <td>{label}</td>
                     <td>{fmt(v)}</td>
                   </tr>
                 ))}
+                <tr className={s.subRow}>
+                  <td>รวมค่าเที่ยว กิน เดินทาง</td>
+                  <td>{fmt(OTHER_SUM)}</td>
+                </tr>
               </tbody>
             </table>
           </div>
           <div className={`${s.card} ${s.total}`}>
-            <span>รวมต่อคน</span>
-            <b>~{fmt(perHeadRounded)} บาท</b>
+            <div className={s.totLine}>
+              <span>เครื่องบิน + ที่พัก</span>
+              <b className={s.totSmall}>~{fmt(Math.round(fixedHead / 100) * 100)} บาท/คน</b>
+            </div>
+            <div className={s.totLine}>
+              <span>+ เที่ยว กิน เดินทาง</span>
+              <b className={s.totSmall}>~{fmt(OTHER_SUM)} บาท/คน</b>
+            </div>
+            <div className={`${s.totLine} ${s.totGrand}`}>
+              <span>รวมทั้งหมดต่อคน</span>
+              <b>~{fmt(perHeadRounded)} บาท</b>
+            </div>
             <span>
               ทั้งแก๊ง {pax} คน ~{fmt(Math.round((perHead * pax) / 1000) * 1000)} บาท
             </span>
             <small>
-              {flight.estimate ? "* ราคา Air China เป็นค่าประมาณ ต้องเช็กอีกทีตอนจอง · " : ""}ไม่รวม Universal Express Pass (~3,000) กับค่าบาร์
+              {flight.estimate ? "* ราคา Air China เป็นค่าประมาณ ต้องเช็กอีกทีตอนจอง · " : ""}ไม่รวม Universal Express Pass (บน Klook แพงกว่าบัตรปกติราว 4,900) กับค่าบาร์
             </small>
           </div>
         </div>

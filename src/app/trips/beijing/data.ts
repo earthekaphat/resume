@@ -227,8 +227,8 @@ export const HOTELS: Record<HotelKey, Hotel> = {
 
 export const OTHER_COSTS: [string, number][] = [
   ["อาหาร 5 วัน", 6500],
-  ["Universal 1 วัน (ราคาประมาณ)", 2800],
-  ["กำแพงเมืองจีน: รถตู้ + ค่าเข้า + กระเช้า", 1500],
+  ["Universal บัตร 1 วัน (Klook ไม่รวม Express)", 1705],
+  ["กำแพงเมืองจีน: รถตู้ + ค่าเข้า + กระเช้าขึ้น / สไลเดอร์ลง", 1500],
   ["รถไฟใต้ดิน / DiDi / รถไฟสนามบิน", 1200],
   ["eSIM + ประกันเดินทาง", 900],
   ["พระราชวัง จิ่งซาน ลานสเก็ต และอื่นๆ", 700],
@@ -239,9 +239,35 @@ export const hotelPerHead = (h: Hotel, f: Flight, pax: number) => (h.price[f.che
 export const hotelLink = (h: Hotel, f: Flight) =>
   `https://th.trip.com/hotels/beijing-hotel-detail-${h.tripId}/${h.tripSlug}/?checkIn=${f.checkIn}&checkOut=${f.checkOut}&adult=3&crn=1&curr=THB`;
 
-export const SPOTS: { key: string; name: string; pinyin: string; blurb: string }[] = [
-  { key: "wall", name: "กำแพงเมืองจีน มู่เถียนอวี้", pinyin: "Mùtiányù 慕田峪", blurb: "ขึ้นกระเช้า ลงด้วยสไลเดอร์ (ถ้าเปิด) วิวภูเขาโล่ง คนน้อยกว่าปาต้าหลิ่ง" },
-  { key: "universal", name: "Universal Beijing", pinyin: "Huánqiú Yǐngchéng 环球影城", blurb: "ทั้งวัน มีโซน Harry Potter, Transformers, Minions และ Kung Fu Panda" },
+export const SPOTS: { key: string; name: string; pinyin: string; blurb: string; highlights?: string[] }[] = [
+  {
+    key: "wall",
+    name: "กำแพงเมืองจีน มู่เถียนอวี้",
+    pinyin: "Mùtiányù 慕田峪",
+    blurb: "วิวภูเขาโล่ง คนน้อยกว่าปาต้าหลิ่ง ไฮไลต์คือขึ้นกระเช้าแล้วลงด้วยสไลเดอร์",
+    highlights: [
+      "สไลเดอร์ (Toboggan): รางเหล็กยาวราว 1.5 กม. นั่งเลื่อนลงจากกำแพงถึงลานจอดรถ คุมความเร็วเองด้วยคันโยก ใช้เวลาราว 10–15 นาที",
+      "ต้องซื้อตั๋วคอมโบ \"กระเช้าเก้าอี้ขึ้น + สไลเดอร์ลง\" (ขึ้นที่หอ 6) ราว 100–140 หยวน ถ้าขึ้นกระเช้ากระจก (หอ 14) จะไม่ได้ลงสไลเดอร์",
+      "หน้าหนาว (16 พ.ย.–15 มี.ค.) เปิด 08:30–16:30 แต่ปิดเมื่อฝนตก หิมะ หรือรางเป็นน้ำแข็ง ถ้าปิดให้นั่งกระเช้าลงแทน",
+      "รถตู้ออก 7:30 ไปถึงก่อนคนเยอะ ถ่ายรูปบนกำแพงช่วงเช้าแสงสวยสุด",
+    ],
+  },
+  {
+    key: "universal",
+    name: "Universal Beijing",
+    pinyin: "Huánqiú Yǐngchéng 环球影城",
+    blurb: "ทั้งวัน 7 โซน ตั๋ว 1 วันบน Klook ราว 1,705 บาท (ไม่รวม Express) ไปถึงก่อนเปิดแล้ววิ่งเครื่องเล่นใหญ่ก่อน",
+    highlights: [
+      "Decepticoaster (Transformers): รถไฟเหาะดีดตัวเร็วสุดในสวน ตัวท็อปสายหวาดเสียว",
+      "Transformers: The Ride 3D: นั่งรถจำลองตะลุยฉากต่อสู้ของออโต้บอท",
+      "Harry Potter and the Forbidden Journey: เครื่องเล่นในปราสาทฮอกวอตส์ ตัวเด่นของสวน",
+      "Flight of the Hippogriff: รถไฟเหาะเบาๆ ในโซนแฮร์รี่ พอตเตอร์ คิวสั้นกว่า",
+      "Jurassic World Adventure: นั่งรถหนีไดโนเสาร์ในฉากมืด ได้ใกล้ตัวไดโนเสาร์มาก",
+      "Kung Fu Panda: Journey of the Dragon Warrior: นั่งเรือผ่านเรื่องกังฟูแพนด้า โซนนี้มีที่ปักกิ่งที่เดียว",
+      "Despicable Me Minion Mayhem: เครื่องเล่นจอใหญ่โซนมินเนียน",
+      "หน้าหนาวโชว์ WaterWorld งดแสดง ให้เช็กในแอป Universal ก่อนไป",
+    ],
+  },
   { key: "palace", name: "พระราชวังต้องห้าม + เขาจิ่งซาน", pinyin: "Gùgōng 故宫 · Jǐngshān 景山", blurb: "เดินผ่านพระราชวัง แล้วขึ้นเขาด้านหลังถ่ายรูปหลังคาสีทองทั้งหมด" },
   { key: "guijie", name: "กุ่ยเจีย ถนนผี", pinyin: "Guǐjiē 簋街", blurb: "ถนนร้านอาหารโคมแดง เปิดดึก กุ้งเครย์ฟิชหม่าล่าคือเมนูหลัก" },
   { key: "qianmen", name: "เฉียนเหมิน / ต้าซื่อหลาน", pinyin: "Qiánmén 前门 · Dàshílàn 大栅栏", blurb: "ถนนคนเดินสายเก่า คืน 20 ก.พ. เป็นเทศกาลโคมไฟ ไฟประดับเต็มถนน" },
