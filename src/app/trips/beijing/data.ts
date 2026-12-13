@@ -1,4 +1,4 @@
-// Beijing, Feb 2027 (Makha Bucha long weekend). Flight prices checked 13 Dec 2026, hotels 12 Dec 2026.
+// Beijing, Feb 2027 (Makha Bucha long weekend). Flight prices checked 13 Dec 2026, hotels 13 Dec 2026.
 
 export type Photo = {
   src: string;
@@ -12,7 +12,8 @@ export type Photo = {
 };
 
 export type FlightKey = "mu" | "cx" | "tg" | "ca";
-export type HotelKey = "saga" | "zhongan" | "hanting";
+export type HotelKey = "jianguo" | "yoo" | "super8" | "truego" | "homeinn" | "ji" | "hanting" | "huiting";
+export type HotelGroup = "wfj" | "slt" | "mid" | "far";
 
 export type Flight = {
   name: string;
@@ -30,6 +31,8 @@ export type Flight = {
 
 export type Hotel = {
   name: string;
+  group: HotelGroup;
+  best: boolean;
   tag: string;
   tripId: number;
   tripSlug: string;
@@ -99,42 +102,126 @@ export const FLIGHTS: Record<FlightKey, Flight> = {
   },
 };
 
+export const HOTEL_GROUPS: { key: HotelGroup; title: string; blurb: string }[] = [
+  { key: "wfj", title: "หวังฝูจิ่ง", blurb: "กลางเมืองที่สุด เดินไปพระราชวังได้" },
+  { key: "slt", title: "ซานหลี่ถุน", blurb: "ย่านกินดื่ม ห้าง บาร์" },
+  { key: "mid", title: "ระหว่างสองย่าน", blurb: "ไปได้ทั้งสองฝั่ง ใกล้กุ่ยเจีย" },
+  { key: "far", title: "ห่างออกมา", blurb: "ประหยัดสุด ห้องยังดี นั่งรถไฟใต้ดินเข้าเมือง 20–30 นาที" },
+];
+
+// Prices: Trip.com, cheapest room for 3 adults, 4 nights, checked 13 Dec 2026.
 export const HOTELS: Record<HotelKey, Hotel> = {
-  saga: {
-    name: "Saga Hotel ซานหลี่ถุน",
-    tag: "สมดุลสุด",
-    tripId: 473809,
-    tripSlug: "saga-hotel",
-    rating: "9.3 (1,716 รีวิว)",
-    room: "ห้องแฟมิลี่ · เตียงใหญ่ 1 + เตียงเดี่ยว 1",
-    area: "ซานหลี่ถุน · สถานี Tuanjiehu สาย 10 · เดินไปไท่กู่หลี่ได้",
-    price: { "2027-02-19": 10617, "2027-02-20": 11010 },
-    lngLat: [116.464, 39.9385],
-    pinyin: "Nóngzhǎnguǎn 农展馆 · Tuánjiéhú 团结湖",
+  jianguo: {
+    name: "JianGuo Hidden Hotel",
+    group: "wfj",
+    best: true,
+    tag: "ติดสถานีสุด",
+    tripId: 80943188,
+    tripSlug: "jianguo-hidden-hotel",
+    rating: "9.4 (3,323 รีวิว)",
+    room: "ห้องแฟมิลี่ 26–28 ตร.ม. · ควีน + เดี่ยว · รวมอาหารเช้า 1 ที่",
+    area: "สถานี Jinyu Hutong สาย 8 · 100 ม. · ถนนหวังฝูจิ่งไม่ถึง 100 ม.",
+    price: { "2027-02-19": 16732, "2027-02-20": 16732 },
+    lngLat: [116.4129, 39.9157],
+    pinyin: "Jīnyú Hútòng 金鱼胡同",
   },
-  zhongan: {
-    name: "Zhong'an Hotel",
-    tag: "นอนสบายสุด",
-    tripId: 473542,
-    tripSlug: "beijing-zhong-an-hotel",
-    rating: "9.4 (3,118 รีวิว)",
-    room: "เตียงเดี่ยว 3 เตียง ไม่ต้องนอนเบียดกัน · มีกาแฟกับของว่างฟรี",
-    area: "ซอยหูท่งข้างสถานีรถไฟปักกิ่ง · เดินไปหวังฝูจิ่งราว 20 นาที",
-    price: { "2027-02-19": 11245, "2027-02-20": 11245 },
-    lngLat: [116.4335, 39.9035],
-    pinyin: "Běijīng Zhàn 北京站",
+  yoo: {
+    name: "Hotel Yoo",
+    group: "wfj",
+    best: false,
+    tag: "รีวิวเยอะสุด",
+    tripId: 431651,
+    tripSlug: "hotel-yoo",
+    rating: "9.6 (13,643 รีวิว)",
+    room: "ห้องแฟมิลี่ 36 ตร.ม. · เตียงใหญ่ + โซฟาเบด · ไม่มีหน้าต่าง (สวีทมีหน้าต่างแพงขึ้นราว 3,000)",
+    area: "สถานี Tian'anmen East สาย 1 · 490 ม. · ถนนหวังฝูจิ่ง 410 ม.",
+    price: { "2027-02-19": 17579, "2027-02-20": 17579 },
+    lngLat: [116.4057, 39.9099],
+    pinyin: "Tiān'ānmén Dōng 天安门东",
+  },
+  super8: {
+    name: "Super 8 Tuanjiehu",
+    group: "slt",
+    best: true,
+    tag: "คุ้มสุดในย่าน",
+    tripId: 77041399,
+    tripSlug: "super-8-hotel",
+    rating: "9.6 (2,327 รีวิว)",
+    room: "ห้องสำหรับ 3 คน (ดูขนาดห้องในลิงก์)",
+    area: "สถานี Tuanjiehu สาย 10 · 500 ม. · ย่านซานหลี่ถุน 520 ม.",
+    price: { "2027-02-19": 12862, "2027-02-20": 12862 },
+    lngLat: [116.4657, 39.9365],
+    pinyin: "Tuánjiéhú 团结湖",
+  },
+  truego: {
+    name: "TRUE GO Hotel",
+    group: "slt",
+    best: false,
+    tag: "ติดไท่กู่หลี่",
+    tripId: 72922538,
+    tripSlug: "true-go-hotel",
+    rating: "9.5 (7,687 รีวิว)",
+    room: "ห้องสำหรับ 3 คน (ดูขนาดห้องในลิงก์)",
+    area: "สถานี Tuanjiehu สาย 10 · 450 ม. · เดินไปไท่กู่หลี่ได้",
+    price: { "2027-02-19": 15724, "2027-02-20": 15724 },
+    lngLat: [116.4565, 39.9307],
+    pinyin: "Sānlǐtún 三里屯",
+  },
+  homeinn: {
+    name: "Homeinn Plus Dongzhimen",
+    group: "mid",
+    best: true,
+    tag: "คุ้มสุดโดยรวม",
+    tripId: 106557482,
+    tripSlug: "homeinn-plus-hotel",
+    rating: "9.6 (2,617 รีวิว)",
+    room: "ห้องแฟมิลี่ 25–28 ตร.ม. · เตียงใหญ่ + เดี่ยว",
+    area: "สถานี Dongzhimen สาย 2, 13 · 420 ม. · มีรถไฟตรงไปสนามบิน PEK",
+    price: { "2027-02-19": 13472, "2027-02-20": 12701 },
+    lngLat: [116.4401, 39.9408],
+    pinyin: "Dōngzhímén 东直门",
+  },
+  ji: {
+    name: "JI Hotel Chaoyangmen",
+    group: "mid",
+    best: false,
+    tag: "ใกล้สถานีสุดในกลุ่ม",
+    tripId: 1004426,
+    tripSlug: "ji-hotel",
+    rating: "9.5 (4,375 รีวิว)",
+    room: "ห้องแฟมิลี่ 20–28 ตร.ม.",
+    area: "สถานี Chaoyangmen สาย 2, 6 · 260 ม. · หวังฝูจิ่งราว 2 กม.",
+    price: { "2027-02-19": 13885, "2027-02-20": 14052 },
+    lngLat: [116.4283, 39.9241],
+    pinyin: "Cháoyángmén 朝阳门",
   },
   hanting: {
     name: "HanTing Premium Jinsong",
+    group: "far",
+    best: true,
     tag: "ถูกสุด",
     tripId: 451870,
     tripSlug: "hanting-premium-hotel",
     rating: "9.5 (2,038 รีวิว)",
     room: "ห้องธุรกิจ · เตียงใหญ่ 1 + เตียงเดี่ยว 1",
-    area: "สถานี Jinsong สาย 10 · นั่งไปซานหลี่ถุนไม่กี่สถานี",
+    area: "ติดสถานี Jinsong สาย 10 · ใกล้กั๋วเม่า นั่งไปซานหลี่ถุนไม่กี่สถานี",
     price: { "2027-02-19": 8758, "2027-02-20": 8758 },
-    lngLat: [116.461, 39.883],
+    lngLat: [116.4624, 39.8839],
     pinyin: "Jìnsōng 劲松",
+  },
+  huiting: {
+    name: "Huiting International",
+    group: "far",
+    best: false,
+    tag: "อยู่ในห้าง",
+    tripId: 120727638,
+    tripSlug: "huiting-internationalhotel",
+    rating: "9.3 (3,653 รีวิว)",
+    room: "ห้องแฟมิลี่ 21–26 ตร.ม. · ควีน + เดี่ยว",
+    area: "สถานี Songjiazhuang สาย 5, 10 · 500 ม. · สาย 5 ตรงไปตงตาน/หวังฝูจิ่ง",
+    price: { "2027-02-19": 8787, "2027-02-20": 8787 },
+    lngLat: [116.4244, 39.8434],
+    pinyin: "Sòngjiāzhuāng 宋家庄",
   },
 };
 
@@ -160,7 +247,7 @@ export const SPOTS: { key: string; name: string; pinyin: string; blurb: string }
   { key: "qianmen", name: "เฉียนเหมิน / ต้าซื่อหลาน", pinyin: "Qiánmén 前门 · Dàshílàn 大栅栏", blurb: "ถนนคนเดินสายเก่า คืน 20 ก.พ. เป็นเทศกาลโคมไฟ ไฟประดับเต็มถนน" },
   { key: "nanluo", name: "หนานหลัวกู่เซี่ยง", pinyin: "Nánluógǔxiàng 南锣鼓巷", blurb: "ซอยหูท่ง (ซอยบ้านเก่า) ที่กลายเป็นถนนคนเดิน คาเฟ่ ของกินเล่น" },
   { key: "houhai", name: "โฮ่วไห่ / สือช่าไห่", pinyin: "Hòuhǎi 后海 · Shíchàhǎi 什刹海", blurb: "หน้าหนาวเป็นลานสเก็ตน้ำแข็ง (ปลาย ก.พ. อาจปิดแล้ว) กลางคืนมีบาร์ริมทะเลสาบ" },
-  { key: "sanlitun", name: "ซานหลี่ถุน ไท่กู่หลี่", pinyin: "Sānlǐtún Tàigǔlǐ 三里屯太古里", blurb: "ย่านห้าง แบรนด์ บาร์ และร้านอาหารนานาชาติ ใกล้ที่พัก ไปได้ทุกคืน" },
+  { key: "sanlitun", name: "ซานหลี่ถุน ไท่กู่หลี่", pinyin: "Sānlǐtún Tàigǔlǐ 三里屯太古里", blurb: "ย่านห้าง แบรนด์ บาร์ และร้านอาหารนานาชาติ ไปได้ทุกคืน" },
   { key: "798", name: "798 Art District", pinyin: "Qījiǔbā 798艺术区", blurb: "โรงงานเก่าที่กลายเป็นแกลเลอรีกับคาเฟ่ ถ่ายรูปสวย แวะได้ตอนกลับจากกำแพงเมืองจีน" },
 ];
 
@@ -199,18 +286,12 @@ export const FAR: { name: string; pinyin: string; lngLat: [number, number]; kind
   { name: "สนามบินต้าซิง PKX", pinyin: "Dàxīng Jīchǎng 大兴机场 · China Eastern", lngLat: [116.4106, 39.5098], kind: "air" },
 ];
 
-export const HOTEL_LABEL: Record<HotelKey, [number, number, "start" | "middle" | "end"]> = {
-  saga: [26, 44, "start"],
-  zhongan: [26, 30, "start"],
-  hanting: [-30, -8, "end"],
-};
-
 export const PLANS: Record<FlightKey, { title: string; lede: string; days: Day[] }> = {
   tg: {
     title: "ถึงบ่ายศุกร์ กลับเย็นอังคาร",
     lede: "ไม่ต้องอดนอน คืนแรกออกไปกินได้เลย วันสุดท้ายมีเวลาถึงราว 13:30",
     days: [
-      { dow: "ศ.", date: "19", title: "บินกลางวัน · กุ่ยเจีย · ซานหลี่ถุน", detail: "10:10 บินจากสุวรรณภูมิ ถึง PEK 15:50 → Airport Express ไป Sanyuanqiao ต่อสาย 10 (ราว 1 ชม.) → เช็กอิน → ค่ำกินกุ้งเครย์ฟิชที่กุ่ยเจีย → บาร์ซานหลี่ถุน" },
+      { dow: "ศ.", date: "19", title: "บินกลางวัน · กุ่ยเจีย · ซานหลี่ถุน", detail: "10:10 บินจากสุวรรณภูมิ ถึง PEK 15:50 → Airport Express เข้าเมือง ต่อรถไฟใต้ดินไปโรงแรม (ราว 1 ชม.) → เช็กอิน → ค่ำกินกุ้งเครย์ฟิชที่กุ่ยเจีย → บาร์ซานหลี่ถุน" },
       { dow: "ส.", date: "20", title: "พระราชวัง · จิ่งซาน · หูท่ง · เทศกาลโคมไฟ", detail: "8:30 เทียนอันเหมิน → พระราชวังแบบเดินผ่าน → ขึ้นเขาจิ่งซาน → เที่ยงเป็ดปักกิ่งแถวหวังฝูจิ่ง → บ่ายหนานหลัวกู่เซี่ยง + สเก็ตสือช่าไห่ → ค่ำเทศกาลโคมไฟที่เฉียนเหมิน", highlight: true },
       { dow: "อา.", date: "21", title: "กำแพงเมืองจีน · 798", detail: "รถตู้ออก 7:30 ไปมู่เถียนอวี้ → ขากลับแวะ 798 ราว 15:30–17:30 → ค่ำหม้อไฟ แล้วต่อบาร์" },
       { dow: "จ.", date: "22", title: "Universal Beijing ทั้งวัน", detail: "ไปถึงก่อนเปิด ใช้แอป Universal ดูเวลารอคิว" },
@@ -222,7 +303,7 @@ export const PLANS: Record<FlightKey, { title: string; lede: string; days: Day[]
     lede: "ต้องบินรอบดึกทั้งสองขา วันแรกจะเพลียหน่อย เลยจัดวันเสาร์ให้อยู่ในเมืองแบบไม่เร่ง แล้วได้วันอังคารเพิ่มมาเดินเล่นเต็มวัน",
     days: [
       { dow: "ศ.", date: "19", title: "คืนวันศุกร์: ไปสนามบิน", detail: "เลิกงานถึงสุวรรณภูมิราว 22:00 เครื่องออก 01:05 (นับเป็นวันเสาร์)" },
-      { dow: "ส.", date: "20", title: "ถึงเช้า · พระราชวังรอบบ่าย · เทศกาลโคมไฟ", detail: "ถึงต้าซิง 07:00 → Daxing Airport Express ต่อสาย 10 ไป Tuanjiehu → ฝากกระเป๋า บรันช์ → บ่ายพระราชวังแบบเดินผ่าน + จิ่งซานตอนแดดใกล้ตก → ค่ำเทศกาลโคมไฟที่เฉียนเหมิน → นอนเร็ว", highlight: true },
+      { dow: "ส.", date: "20", title: "ถึงเช้า · พระราชวังรอบบ่าย · เทศกาลโคมไฟ", detail: "ถึงต้าซิง 07:00 → Daxing Airport Express ต่อรถไฟใต้ดินไปโรงแรม → ฝากกระเป๋า บรันช์ → บ่ายพระราชวังแบบเดินผ่าน + จิ่งซานตอนแดดใกล้ตก → ค่ำเทศกาลโคมไฟที่เฉียนเหมิน → นอนเร็ว", highlight: true },
       { dow: "อา.", date: "21", title: "กำแพงเมืองจีน · 798 · กุ่ยเจีย", detail: "รถตู้ออก 7:30 ไปมู่เถียนอวี้ → ขากลับแวะ 798 → ค่ำกุ้งเครย์ฟิชที่กุ่ยเจีย" },
       { dow: "จ.", date: "22", title: "Universal Beijing ทั้งวัน", detail: "ไปถึงก่อนเปิด ใช้แอป Universal ดูเวลารอคิว" },
       { dow: "อ.", date: "23", title: "หูท่ง · ลานสเก็ต · เป็ดปักกิ่ง · บาร์", detail: "สายๆ เดินหนานหลัวกู่เซี่ยง → สเก็ตสือช่าไห่ → เย็นเป็ดปักกิ่ง (Jingzun หรือ Siji Minfu) → บาร์ริมทะเลสาบโฮ่วไห่" },
@@ -245,7 +326,7 @@ export const PLANS: Record<FlightKey, { title: string; lede: string; days: Day[]
     lede: "ออกคืนวันพฤหัสหลังเลิกงาน ถึงเช้าวันศุกร์ วันแรกเลยเลือกที่เบาๆ ใกล้สนามบินก่อน แล้วค่อยงีบหลังเช็กอิน",
     days: [
       { dow: "พฤ.", date: "18", title: "คืนวันพฤหัส: ไปสนามบิน", detail: "เลิกงานถึงสุวรรณภูมิราว 22:30 เครื่องออก 01:30" },
-      { dow: "ศ.", date: "19", title: "ถึงเช้า · 798 · งีบ · กุ่ยเจีย", detail: "ถึง PEK 07:10 → Airport Express ไป Sanyuanqiao ฝากกระเป๋าที่โรงแรม → บรันช์ → 798 Art District (ใกล้สนามบิน) → 14:00 เช็กอินแล้วงีบ → ค่ำกุ้งเครย์ฟิชที่กุ่ยเจีย" },
+      { dow: "ศ.", date: "19", title: "ถึงเช้า · 798 · งีบ · กุ่ยเจีย", detail: "ถึง PEK 07:10 → Airport Express เข้าเมือง ฝากกระเป๋าที่โรงแรม → บรันช์ → 798 Art District (ใกล้สนามบิน) → 14:00 เช็กอินแล้วงีบ → ค่ำกุ้งเครย์ฟิชที่กุ่ยเจีย" },
       { dow: "ส.", date: "20", title: "พระราชวัง · จิ่งซาน · หูท่ง · เทศกาลโคมไฟ", detail: "8:30 เทียนอันเหมิน → พระราชวังแบบเดินผ่าน → จิ่งซาน → เที่ยงเป็ดปักกิ่ง → บ่ายหนานหลัวกู่เซี่ยง + สเก็ตสือช่าไห่ → ค่ำเทศกาลโคมไฟที่เฉียนเหมิน", highlight: true },
       { dow: "อา.", date: "21", title: "กำแพงเมืองจีน · หม้อไฟ · บาร์", detail: "รถตู้ออก 7:30 ไปมู่เถียนอวี้ → บ่ายกลับมาพัก → ค่ำหม้อไฟ → บาร์ซานหลี่ถุน" },
       { dow: "จ.", date: "22", title: "Universal Beijing ทั้งวัน", detail: "ไปถึงก่อนเปิด ใช้แอป Universal ดูเวลารอคิว" },

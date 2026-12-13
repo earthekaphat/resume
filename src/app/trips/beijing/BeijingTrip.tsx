@@ -7,6 +7,7 @@ import {
   AREAS,
   FLIGHTS,
   HOTELS,
+  HOTEL_GROUPS,
   KNOW,
   OTHER_COSTS,
   PLANS,
@@ -37,7 +38,7 @@ const SECTIONS = [
 
 export function BeijingTrip() {
   const [fl, setFl] = useState<FlightKey>("mu");
-  const [ht, setHt] = useState<HotelKey>("saga");
+  const [ht, setHt] = useState<HotelKey>("homeinn");
   const [pax, setPax] = useState(6);
   const [open, setOpen] = useState<string | null>(null);
   const [focus, setFocus] = useState<MapFocus>(null);
@@ -73,12 +74,12 @@ export function BeijingTrip() {
             <span>ก.พ. 2570</span>
           </h1>
           <p className={s.lede}>
-            4 ไฟลต์กับ 3 โรงแรมให้แก๊งโหวต กดเลือกแล้วราคากับกำหนดการเปลี่ยนตาม ได้ไปทั้งกำแพงเมืองจีนและ Universal แถมเจอเทศกาลโคมไฟวันเสาร์
+            4 ไฟลต์กับ 8 โรงแรม (4 ย่าน) ให้แก๊งโหวต กดเลือกแล้วราคากับกำหนดการเปลี่ยนตาม ได้ไปทั้งกำแพงเมืองจีนและ Universal แถมเจอเทศกาลโคมไฟวันเสาร์
           </p>
           <dl className={s.facts}>
             <div>
               <dt>งบต่อคน</dt>
-              <dd>~26,700–30,500</dd>
+              <dd>~26,700–32,600</dd>
             </div>
             <div>
               <dt>ลางาน</dt>
@@ -133,7 +134,7 @@ export function BeijingTrip() {
 
       <section id="book" className={s.section}>
         <h2 className={s.h2}>เลือกไฟลต์กับโรงแรม</h2>
-        <p className={s.sub}>ราคาตั๋วรวมโหลดกระเป๋า 23 กก. แล้ว ราคาตั๋วเช็กวันที่ 13 ธ.ค. 2569 ราคาโรงแรมเช็ก 12 ธ.ค. 2569</p>
+        <p className={s.sub}>ราคาตั๋วรวมโหลดกระเป๋า 23 กก. แล้ว ราคาตั๋วเช็กวันที่ 13 ธ.ค. 2569 ราคาโรงแรมเช็ก 13 ธ.ค. 2569 ทุกโรงแรมเดินถึงสถานีรถไฟใต้ดินไม่เกิน 500 ม.</p>
 
         <h3 className={s.step}>
           <span>1</span>ไฟลต์ <small>ทุกแบบลางาน 2 วัน</small>
@@ -161,26 +162,40 @@ export function BeijingTrip() {
         <h3 className={s.step}>
           <span>2</span>โรงแรม <small>ห้องละ 3 คน</small>
         </h3>
-        <div className={s.opts} role="radiogroup" aria-label="เลือกโรงแรม">
-          {(Object.keys(HOTELS) as HotelKey[]).map((k) => {
-            const v = HOTELS[k];
-            return (
-              <div key={k} className={s.optWrap}>
-                <label className={s.opt}>
-                  <input type="radio" name="ht" checked={ht === k} onChange={() => setHt(k)} />
-                  <span className={k === "saga" ? s.tag : s.tagAlt}>{v.tag}</span>
-                  <b className={s.optName}>{v.name}</b>
-                  <span className={s.optDates}>★ {v.rating}</span>
-                  <span className={s.ln}>{v.area}</span>
-                  <span className={s.ln}>{v.room}</span>
-                  <span className={s.price}>{fmt(hotelPerHead(v, flight, pax))} บาท/คน · 4 คืน</span>
-                </label>
-                <a className={s.ext} href={hotelLink(v, flight)} target="_blank" rel="noopener noreferrer">
-                  ดูรูปโรงแรมบน Trip.com ↗
-                </a>
+        <div role="radiogroup" aria-label="เลือกโรงแรม">
+          {HOTEL_GROUPS.map((g) => (
+            <section key={g.key} className={s.hGroup}>
+              <h4 className={s.hGroupTitle}>
+                {g.title} <small>{g.blurb}</small>
+              </h4>
+              <div className={s.opts}>
+                {(Object.keys(HOTELS) as HotelKey[])
+                  .filter((k) => HOTELS[k].group === g.key)
+                  .map((k) => {
+                    const v = HOTELS[k];
+                    return (
+                      <div key={k} className={s.optWrap}>
+                        <label className={s.opt}>
+                          <input type="radio" name="ht" checked={ht === k} onChange={() => setHt(k)} />
+                          <span className={v.best ? s.tag : s.tagAlt}>
+                            {v.best ? "⭐ " : ""}
+                            {v.tag}
+                          </span>
+                          <b className={s.optName}>{v.name}</b>
+                          <span className={s.optDates}>★ {v.rating}</span>
+                          <span className={s.ln}>{v.area}</span>
+                          <span className={s.ln}>{v.room}</span>
+                          <span className={s.price}>{fmt(hotelPerHead(v, flight, pax))} บาท/คน · 4 คืน</span>
+                        </label>
+                        <a className={s.ext} href={hotelLink(v, flight)} target="_blank" rel="noopener noreferrer">
+                          ดูรูปโรงแรมบน Trip.com ↗
+                        </a>
+                      </div>
+                    );
+                  })}
               </div>
-            );
-          })}
+            </section>
+          ))}
         </div>
         <p className={s.note}>รูปโรงแรมเป็นของโรงแรมเอง เลยลิงก์ไปที่ Trip.com แทน ลิงก์จะใส่วันที่ตามไฟลต์ที่เลือกให้</p>
 
@@ -340,7 +355,7 @@ export function BeijingTrip() {
 
       <footer className={s.sources}>
         <p>
-          ข้อมูลเช็กวันที่ 12–13 ธ.ค. 2569 ·{" "}
+          ข้อมูลเช็กวันที่ 13 ธ.ค. 2569 ·{" "}
           {SOURCES.map(([label, href], i) => (
             <span key={href}>
               {i > 0 && " · "}
@@ -380,7 +395,7 @@ export function BeijingTrip() {
       <a href="#book" className={s.bar} aria-label={`รวมต่อคนประมาณ ${fmt(perHeadRounded)} บาท แก้ตัวเลือก`}>
         <span className={s.barText}>
           <small>
-            {flight.name} · {hotel.name.split(" ")[0]} · {pax} คน
+            {flight.name} · {hotel.name} · {pax} คน
           </small>
           <b>~{fmt(perHeadRounded)} บาท/คน</b>
         </span>

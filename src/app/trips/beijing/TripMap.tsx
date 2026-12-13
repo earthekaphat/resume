@@ -10,7 +10,7 @@ import { AREAS, FAR, HOTELS, type HotelKey } from "./data";
 const STYLE = "https://tiles.openfreemap.org/styles/liberty";
 
 const CITY: LngLatBoundsLike = [
-  [116.378, 39.879],
+  [116.378, 39.84],
   [116.5, 39.995],
 ];
 const WIDE: LngLatBoundsLike = [
