@@ -1,4 +1,4 @@
-// Beijing, Feb 2027 (Makha Bucha long weekend). Prices checked 12 Dec 2026.
+// Beijing, Feb 2027 (Makha Bucha long weekend). Flight prices checked 13 Dec 2026, hotels 12 Dec 2026.
 
 export type Photo = {
   src: string;
@@ -11,7 +11,7 @@ export type Photo = {
   href: string;
 };
 
-export type FlightKey = "tg" | "mu" | "ca";
+export type FlightKey = "mu" | "cx" | "tg" | "ca";
 export type HotelKey = "saga" | "zhongan" | "hanting";
 
 export type Flight = {
@@ -45,30 +45,43 @@ export type Hotel = {
 export type Day = { dow: string; date: string; title: string; detail: string; highlight?: boolean };
 
 export const FLIGHTS: Record<FlightKey, Flight> = {
-  tg: {
-    name: "การบินไทย",
-    tag: "แนะนำ",
-    dates: "ศ. 19 – อ. 23 ก.พ.",
-    checkIn: "2027-02-19",
-    checkOut: "2027-02-23",
-    out: "ศ. 19 · 10:10 → 15:50 (PEK)",
-    back: "อ. 23 · 17:05 → 21:20",
-    price: 13160,
-    source: "Trip.com",
-    note: "full service · ไม่ต้องบินรอบดึก",
-    estimate: false,
-  },
   mu: {
     name: "China Eastern",
-    tag: "อยู่นานสุด",
+    tag: "คุ้มสุดต่อวัน",
     dates: "ส. 20 – พ. 24 ก.พ.",
     checkIn: "2027-02-20",
     checkOut: "2027-02-24",
-    out: "ส. 20 · 01:05 → 07:00 (PKX)",
+    out: "ส. 20 · 01:05 → 06:55 (PKX) บินตรง",
     back: "พ. 24 · 19:55 → 00:05",
-    price: 13690,
-    source: "Agoda (Trip.com 13,880)",
-    note: "บินรอบดึกทั้งไปและกลับ ได้เที่ยวเต็มวันเสาร์ถึงพุธ",
+    price: 12445,
+    source: "Trip.com",
+    note: "บินรอบดึกทั้งไปและกลับ แต่ได้เที่ยวเกือบ 5 วัน (เสาร์ถึงพุธ)",
+    estimate: false,
+  },
+  cx: {
+    name: "Cathay Pacific",
+    tag: "ถูกสุด · ต่อเครื่อง",
+    dates: "ศ. 19 – อ. 23 ก.พ.",
+    checkIn: "2027-02-19",
+    checkOut: "2027-02-23",
+    out: "ศ. 19 · 15:10 → 00:55 (PEK) ต่อฮ่องกง 2 ชม. 20 นาที",
+    back: "อ. 23 · 16:45 → 00:15 ต่อฮ่องกง 1 ชม. 40 นาที",
+    price: 10135,
+    source: "Trip.com",
+    note: "full service ต่อเครื่องสั้น แต่ถึงปักกิ่งตีหนึ่ง ได้เที่ยวราว 3 วันครึ่ง",
+    estimate: false,
+  },
+  tg: {
+    name: "การบินไทย",
+    tag: "สบายสุด",
+    dates: "ศ. 19 – อ. 23 ก.พ.",
+    checkIn: "2027-02-19",
+    checkOut: "2027-02-23",
+    out: "ศ. 19 · 10:10 → 15:50 (PEK) บินตรง",
+    back: "อ. 23 · 17:05 → 21:20",
+    price: 12590,
+    source: "Trip.com",
+    note: "full service · ไม่ต้องบินรอบดึก",
     estimate: false,
   },
   ca: {
@@ -77,12 +90,12 @@ export const FLIGHTS: Record<FlightKey, Flight> = {
     dates: "ศ. 19 – อ. 23 ก.พ.",
     checkIn: "2027-02-19",
     checkOut: "2027-02-23",
-    out: "คืนวันพฤหัส · 01:30 → 07:10 ศ. 19 (PEK)",
+    out: "คืนวันพฤหัส · 01:30 → 07:10 ศ. 19 (PEK) บินตรง",
     back: "อ. 23 · 18:15 → 22:35 (PKX)",
-    price: 13900,
-    source: "Trip.com (ประมาณ)",
+    price: 13170,
+    source: "Trip.com",
     note: "ออกหลังเลิกงานคืนวันพฤหัส ถึงเช้าวันศุกร์",
-    estimate: true,
+    estimate: false,
   },
 };
 
@@ -214,6 +227,17 @@ export const PLANS: Record<FlightKey, { title: string; lede: string; days: Day[]
       { dow: "จ.", date: "22", title: "Universal Beijing ทั้งวัน", detail: "ไปถึงก่อนเปิด ใช้แอป Universal ดูเวลารอคิว" },
       { dow: "อ.", date: "23", title: "หูท่ง · ลานสเก็ต · เป็ดปักกิ่ง · บาร์", detail: "สายๆ เดินหนานหลัวกู่เซี่ยง → สเก็ตสือช่าไห่ → เย็นเป็ดปักกิ่ง (Jingzun หรือ Siji Minfu) → บาร์ริมทะเลสาบโฮ่วไห่" },
       { dow: "พ.", date: "24", title: "ช้อปปิ้ง · กลับบ้าน", detail: "ตื่นสาย → ช้อปไท่กู่หลี่หรือ SKP → มื้อสุดท้ายหม้อไฟ → 16:00 เอากระเป๋า ไปต้าซิง → บิน 19:55 ถึงไทย 00:05" },
+    ],
+  },
+  cx: {
+    title: "ถึงตีหนึ่ง เที่ยวเสาร์ถึงบ่ายอังคาร",
+    lede: "ถูกสุดแบบไม่ต้องรอเครื่องนาน ลางานบ่ายวันศุกร์ คืนแรกแค่ไปนอน วันเสาร์เลยเริ่มสายๆ ไม่เร่ง",
+    days: [
+      { dow: "ศ.", date: "19", title: "บินบ่าย · ต่อฮ่องกง · ถึงตีหนึ่ง", detail: "12:30 ถึงสุวรรณภูมิ → 15:10 บินไปฮ่องกง ต่อเครื่อง 2 ชม. 20 นาที → ถึง PEK 00:55 → Airport Express ปิดแล้ว เรียก DiDi 6 ที่นั่งเข้าโรงแรม (ราว 40 นาที) → นอน" },
+      { dow: "ส.", date: "20", title: "ตื่นสาย · พระราชวังรอบบ่าย · เทศกาลโคมไฟ", detail: "ตื่นสาย บรันช์ → บ่ายพระราชวังแบบเดินผ่าน + จิ่งซานตอนแดดใกล้ตก → ค่ำเทศกาลโคมไฟที่เฉียนเหมิน", highlight: true },
+      { dow: "อา.", date: "21", title: "กำแพงเมืองจีน · 798 · กุ่ยเจีย", detail: "รถตู้ออก 7:30 ไปมู่เถียนอวี้ → ขากลับแวะ 798 → ค่ำกุ้งเครย์ฟิชที่กุ่ยเจีย → บาร์ซานหลี่ถุน" },
+      { dow: "จ.", date: "22", title: "Universal Beijing ทั้งวัน", detail: "ไปถึงก่อนเปิด ใช้แอป Universal ดูเวลารอคิว" },
+      { dow: "อ.", date: "23", title: "หูท่ง · เป็ดปักกิ่ง · กลับบ้าน", detail: "เช็กเอาต์ฝากกระเป๋า → หนานหลัวกู่เซี่ยง + สเก็ตสือช่าไห่ → เที่ยงเป็ดปักกิ่ง → 13:30 ไป PEK → บิน 16:45 ต่อฮ่องกง ถึงไทย 00:15" },
     ],
   },
   ca: {

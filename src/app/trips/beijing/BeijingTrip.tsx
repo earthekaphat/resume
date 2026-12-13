@@ -36,7 +36,7 @@ const SECTIONS = [
 ] as const;
 
 export function BeijingTrip() {
-  const [fl, setFl] = useState<FlightKey>("tg");
+  const [fl, setFl] = useState<FlightKey>("mu");
   const [ht, setHt] = useState<HotelKey>("saga");
   const [pax, setPax] = useState(6);
   const [open, setOpen] = useState<string | null>(null);
@@ -73,12 +73,12 @@ export function BeijingTrip() {
             <span>ก.พ. 2570</span>
           </h1>
           <p className={s.lede}>
-            3 ไฟลต์กับ 3 โรงแรมให้แก๊งโหวต กดเลือกแล้วราคากับกำหนดการเปลี่ยนตาม ได้ไปทั้งกำแพงเมืองจีนและ Universal แถมเจอเทศกาลโคมไฟวันเสาร์
+            4 ไฟลต์กับ 3 โรงแรมให้แก๊งโหวต กดเลือกแล้วราคากับกำหนดการเปลี่ยนตาม ได้ไปทั้งกำแพงเมืองจีนและ Universal แถมเจอเทศกาลโคมไฟวันเสาร์
           </p>
           <dl className={s.facts}>
             <div>
               <dt>งบต่อคน</dt>
-              <dd>~29,700–31,700</dd>
+              <dd>~26,700–30,500</dd>
             </div>
             <div>
               <dt>ลางาน</dt>
@@ -133,18 +133,18 @@ export function BeijingTrip() {
 
       <section id="book" className={s.section}>
         <h2 className={s.h2}>เลือกไฟลต์กับโรงแรม</h2>
-        <p className={s.sub}>ราคาตั๋วรวมโหลดกระเป๋า 23 กก. แล้ว ทุกราคาเช็กวันที่ 12 ธ.ค. 2569</p>
+        <p className={s.sub}>ราคาตั๋วรวมโหลดกระเป๋า 23 กก. แล้ว ราคาตั๋วเช็กวันที่ 13 ธ.ค. 2569 ราคาโรงแรมเช็ก 12 ธ.ค. 2569</p>
 
         <h3 className={s.step}>
           <span>1</span>ไฟลต์ <small>ทุกแบบลางาน 2 วัน</small>
         </h3>
-        <div className={s.opts} role="radiogroup" aria-label="เลือกไฟลต์">
+        <div className={`${s.opts} ${s.opts4}`} role="radiogroup" aria-label="เลือกไฟลต์">
           {(Object.keys(FLIGHTS) as FlightKey[]).map((k) => {
             const v = FLIGHTS[k];
             return (
               <label key={k} className={s.opt}>
                 <input type="radio" name="fl" checked={fl === k} onChange={() => setFl(k)} />
-                <span className={k === "tg" ? s.tag : s.tagAlt}>{v.tag}</span>
+                <span className={k === "mu" ? s.tag : s.tagAlt}>{v.tag}</span>
                 <b className={s.optName}>{v.name}</b>
                 <span className={s.optDates}>{v.dates}</span>
                 <span className={s.ln}>ไป {v.out}</span>
@@ -340,7 +340,7 @@ export function BeijingTrip() {
 
       <footer className={s.sources}>
         <p>
-          ข้อมูลเช็กวันที่ 12 ธ.ค. 2569 ·{" "}
+          ข้อมูลเช็กวันที่ 12–13 ธ.ค. 2569 ·{" "}
           {SOURCES.map(([label, href], i) => (
             <span key={href}>
               {i > 0 && " · "}
