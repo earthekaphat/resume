@@ -11,7 +11,7 @@ export type Trip = {
   sheet?: string;
   cover?: { src: string; credit: string; creditHref: string };
   highlights: string[];
-  // completed: already went. upcoming: booked and waiting. planning: still being planned.
+  // completed: already went. upcoming: decided to go (booked or not). planning: still being planned.
   status: TripStatus;
 };
 
