@@ -18,10 +18,10 @@ export type Trip = {
 export type TripStatus = "upcoming" | "planning" | "completed";
 
 // Order the groups appear in on /trips.
-export const TRIP_GROUPS: { status: TripStatus; en: string; th: string }[] = [
-  { status: "upcoming", en: "Upcoming", th: "ทริปที่จะไป" },
-  { status: "planning", en: "In plan", th: "กำลังวางแผน" },
-  { status: "completed", en: "Completed", th: "ไปมาแล้ว" },
+export const TRIP_GROUPS: { status: TripStatus; en: string; th: string; href: string }[] = [
+  { status: "upcoming", en: "Upcoming", th: "ทริปที่จะไป", href: "/trips" },
+  { status: "planning", en: "In plan", th: "กำลังวางแผน", href: "/trips/planning" },
+  { status: "completed", en: "Completed", th: "ไปมาแล้ว", href: "/trips/completed" },
 ];
 
 // Add a new trip here. Put its plan page in /public and its cover photo in /public/trips.
@@ -45,7 +45,7 @@ export const TRIPS: Trip[] = [
   },
   {
     slug: "beijing",
-    status: "planning",
+    status: "upcoming",
     city: "Beijing",
     country: "China",
     dates: "19–23 Feb 2027",
@@ -72,7 +72,7 @@ export const TRIPS: Trip[] = [
   },
   {
     slug: "india-almaty",
-    status: "planning",
+    status: "upcoming",
     city: "Taj Mahal + Almaty",
     country: "India · Kazakhstan",
     dates: "24 Jul – 1 Aug 2027",
