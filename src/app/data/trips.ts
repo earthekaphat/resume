@@ -47,6 +47,21 @@ export const TRIPS: Trip[] = [
     highlights: ["Universal Beijing", "Mutianyu Great Wall", "Guijie", "Houhai", "Sanlitun"],
   },
   {
+    slug: "india-almaty",
+    city: "Taj Mahal + Almaty",
+    country: "India · Kazakhstan",
+    dates: "24 Jul – 1 Aug 2027",
+    days: 9,
+    summary: "A day at the Taj Mahal on a long Delhi layover, then mountain lakes, Charyn Canyon and the Shymbulak gondola around Almaty.",
+    href: "/trips/india-almaty",
+    cover: {
+      src: "/trips/india-almaty.jpg",
+      credit: "MarcBW · CC BY-SA 3.0",
+      creditHref: "https://commons.wikimedia.org/wiki/File:Taj_Mahal_Tomb_at_sunrise.JPG",
+    },
+    highlights: ["Taj Mahal", "Agra Fort", "Shymbulak", "Charyn Canyon", "Kolsai & Kaindy"],
+  },
+  {
     slug: "malapascua",
     city: "Malapascua",
     country: "Philippines",
