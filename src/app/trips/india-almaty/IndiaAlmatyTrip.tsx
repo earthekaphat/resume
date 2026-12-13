@@ -3,7 +3,18 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import s from "../beijing/beijing.module.css";
-import { ALMATY_COSTS, CAR_PER_CAR, FLIGHTS, INDIA_COSTS, KNOW, PLANS, SOURCES, SPOTS, TODO, type FlightKey } from "./data";
+import {
+  ALMATY_COSTS,
+  CAR_PER_CAR,
+  FLIGHTS,
+  INDIA_COSTS,
+  KNOW,
+  PLANS,
+  SOURCES,
+  SPOTS,
+  TODO,
+  type FlightKey,
+} from "./data";
 
 const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
 
@@ -15,11 +26,15 @@ const SECTIONS = [
   ["todo", "ต้องทำ"],
 ] as const;
 
-const PLACE: Record<"in" | "kz" | "air", string> = { in: "อินเดีย", kz: "อัลมาตี", air: "บิน" };
+const PLACE: Record<"in" | "kz" | "air", string> = {
+  in: "อินเดีย",
+  kz: "อัลมาตี",
+  air: "บิน",
+};
 
 export function IndiaAlmatyTrip() {
   const [fl, setFl] = useState<FlightKey>("night");
-  const [pax, setPax] = useState(4);
+  const pax = 4; // 4 คน นอนห้องละ 2 คน
 
   const flight = FLIGHTS[fl];
   const cars = Math.ceil(pax / 4);
@@ -46,16 +61,26 @@ export function IndiaAlmatyTrip() {
   return (
     <div className={s.root} ref={rootRef} lang="th">
       <header className={s.hero}>
-        <Image src="/trips/india-almaty/taj.jpg" alt="" fill priority sizes="100vw" className={s.heroImg} />
+        <Image
+          src="/trips/india-almaty/taj.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className={s.heroImg}
+        />
         <div className={s.heroShade} />
         <div className={s.heroBody}>
-          <p className={s.kicker}>แวะอินเดียระหว่างทาง · ภูเขากับทะเลสาบในคาซัคสถาน</p>
+          <p className={s.kicker}>
+            แวะอินเดียระหว่างทาง · ภูเขากับทะเลสาบในคาซัคสถาน
+          </p>
           <h1 className={s.title}>
             ทัชมาฮาล + อัลมาตี
             <span>24 ก.ค. – 1 ส.ค. 2570</span>
           </h1>
           <p className={s.lede}>
-            ตั๋วไป-กลับอัลมาตีที่ต่อเครื่องเดลีนานพอจะไปทัชมาฮาลได้ ไม่ต้องซื้อตั๋วอินเดียแยก เลือกไฟลต์แล้วกำหนดการกับราคาเปลี่ยนตาม ยังไม่รวมที่พัก
+            ตั๋วไป-กลับอัลมาตีที่ต่อเครื่องเดลีนานพอจะไปทัชมาฮาลได้ ไม่ต้องซื้อตั๋วอินเดียแยก
+            เลือกไฟลต์แล้วกำหนดการกับราคาเปลี่ยนตาม ยังไม่รวมที่พัก
           </p>
           <dl className={s.facts}>
             <div>
@@ -91,12 +116,27 @@ export function IndiaAlmatyTrip() {
 
       <section id="see" className={s.section}>
         <h2 className={s.h2}>ที่ต้องไป</h2>
-        <p className={s.sub}>3 ที่แรกอยู่อินเดีย ที่เหลืออยู่อัลมาตีกับรอบๆ ราคาตั๋วเช็กวันที่ 13 ธ.ค. 2569</p>
+        <p className={s.sub}>
+          3 ที่แรกอยู่อินเดีย ที่เหลืออยู่อัลมาตีกับรอบๆ ราคาตั๋วเช็กวันที่ 13 ธ.ค. 2569
+        </p>
         <ul className={s.spots}>
           {SPOTS.map((p) => (
             <li key={p.key} className={s.spot}>
-              <a className={s.spotBtn} href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`รูป ${p.name} บน Wikimedia Commons`}>
-                <Image src={p.img} alt="" width={660} height={440} sizes="(max-width: 760px) 84vw, 340px" className={s.spotImg} />
+              <a
+                className={s.spotBtn}
+                href={p.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`รูป ${p.name} บน Wikimedia Commons`}
+              >
+                <Image
+                  src={p.img}
+                  alt=""
+                  width={660}
+                  height={440}
+                  sizes="(max-width: 760px) 84vw, 340px"
+                  className={s.spotImg}
+                />
                 <span className={s.count}>{p.credit}</span>
               </a>
               <div className={s.spotText}>
@@ -112,7 +152,9 @@ export function IndiaAlmatyTrip() {
       <section id="book" className={s.section}>
         <h2 className={s.h2}>เลือกไฟลต์</h2>
         <p className={s.sub}>
-          ทุกแบบเป็นตั๋วใบเดียว ราคาใกล้กัน Air India ต่อ Air Astana ขาไป Cathay Pacific ขากลับ รวมกระเป๋าโหลด 25 กก. ขาไป 23 กก. ขากลับ ขากลับเหมือนกันทุกแบบ เช็กบน Trip.com วันที่ 13 ธ.ค. 2569
+          ทุกแบบเป็นตั๋วใบเดียว ราคาใกล้กัน Air India ต่อ Air Astana ขาไป Cathay Pacific
+          ขากลับ รวมกระเป๋าโหลด 25 กก. ขาไป 23 กก. ขากลับ ขากลับเหมือนกันทุกแบบ เช็กบน
+          Trip.com วันที่ 13 ธ.ค. 2569
         </p>
 
         <h3 className={s.step}>
@@ -123,7 +165,12 @@ export function IndiaAlmatyTrip() {
             const v = FLIGHTS[k];
             return (
               <label key={k} className={s.opt}>
-                <input type="radio" name="fl" checked={fl === k} onChange={() => setFl(k)} />
+                <input
+                  type="radio"
+                  name="fl"
+                  checked={fl === k}
+                  onChange={() => setFl(k)}
+                />
                 <span className={v.best ? s.tag : s.tagAlt}>{v.tag}</span>
                 <b className={s.optName}>{v.name}</b>
                 {v.out.map((l) => (
@@ -141,22 +188,15 @@ export function IndiaAlmatyTrip() {
           })}
         </div>
         <p className={s.note}>ขากลับ: {flight.back}</p>
-
-        <h3 className={s.step}>
-          <span>2</span>ไปกี่คน <small>ใช้หารค่ารถในอินเดีย รถ SUV 1 คันนั่งพร้อมกระเป๋าได้ 4 คน</small>
-        </h3>
-        <div className={s.seg} role="radiogroup" aria-label="จำนวนคน">
-          {[1, 2, 3, 4, 5, 6].map((n) => (
-            <label key={n}>
-              <input type="radio" name="pax" checked={pax === n} onChange={() => setPax(n)} />
-              {n} คน
-            </label>
-          ))}
-        </div>
+        <p className={s.note}>
+          คิดที่ 4 คน นอนห้องละ 2 คน (2 ห้อง) ในอินเดียใช้รถ SUV พร้อมคนขับ 1 คัน
+        </p>
 
         <div className={s.calc}>
           <div className={s.card}>
-            <h3 className={s.sumTitle}>{flight.name} · {pax} คน</h3>
+            <h3 className={s.sumTitle}>
+              {flight.name} · {pax} คน
+            </h3>
             <table className={s.sumTable}>
               <tbody>
                 <tr className={s.grpRow}>
@@ -171,7 +211,8 @@ export function IndiaAlmatyTrip() {
                 </tr>
                 <tr>
                   <td>
-                    รถ SUV + คนขับ สนามบิน–อัครา–สนามบิน ~₹8,000 × {cars} คัน หาร {pax}
+                    รถ SUV + คนขับ สนามบิน–อัครา–สนามบิน ~₹8,000 × {cars} คัน หาร{" "}
+                    {pax}
                   </td>
                   <td>{fmt(carHead)}</td>
                 </tr>
@@ -208,7 +249,9 @@ export function IndiaAlmatyTrip() {
             </div>
             <div className={s.totLine}>
               <span>+ อินเดีย</span>
-              <b className={s.totSmall}>~{fmt(Math.round(indiaSum / 10) * 10)} บาท</b>
+              <b className={s.totSmall}>
+                ~{fmt(Math.round(indiaSum / 10) * 10)} บาท
+              </b>
             </div>
             <div className={s.totLine}>
               <span>+ อัลมาตี</span>
@@ -218,7 +261,11 @@ export function IndiaAlmatyTrip() {
               <span>รวมต่อคน ไม่รวมที่พัก</span>
               <b>~{fmt(perHeadRounded)} บาท</b>
             </div>
-            <small>ยังไม่รวมที่พักอัลมาตี {flight.almatyNights} คืน{fl === "shot" ? " กับที่พักสั้นๆ ในอัครา" : ""} และประกันเดินทาง เงินรูปีกับเทงเกคิดที่ 1 บาท ≈ ₹2.72 ≈ 13.8 เทงเก</small>
+            <small>
+              ยังไม่รวมที่พักอัลมาตี {flight.almatyNights} คืน (ห้องละ 2 คน)
+              {fl === "shot" ? " กับที่พักสั้นๆ ในอัครา" : ""} และประกันเดินทาง
+              เงินรูปีกับเทงเกคิดที่ 1 บาท ≈ ₹2.72 ≈ 13.8 เทงเก
+            </small>
           </div>
         </div>
       </section>
@@ -228,7 +275,12 @@ export function IndiaAlmatyTrip() {
         <div className={s.seg} role="radiogroup" aria-label="ดูแผนของไฟลต์">
           {(Object.keys(FLIGHTS) as FlightKey[]).map((k) => (
             <label key={k}>
-              <input type="radio" name="plan-fl" checked={fl === k} onChange={() => setFl(k)} />
+              <input
+                type="radio"
+                name="plan-fl"
+                checked={fl === k}
+                onChange={() => setFl(k)}
+              />
               {FLIGHTS[k].name}
             </label>
           ))}
@@ -260,11 +312,17 @@ export function IndiaAlmatyTrip() {
         <div className={s.verdict}>
           <div className={s.card}>
             <h3>ทำไมแนะนำไฟลต์ดึก</h3>
-            <p>ได้เข้าทัชตอนเช้าที่คนน้อยและยังไม่ร้อน เหลือเวลาไปป้อมอัครากับสุสานหุมายุน และไม่ต้องลุ้นตกเครื่อง แลกกับอัลมาตีน้อยลง 1 คืน</p>
+            <p>
+              ได้เข้าทัชตอนเช้าที่คนน้อยและยังไม่ร้อน เหลือเวลาไปป้อมอัครากับสุสานหุมายุน
+              และไม่ต้องลุ้นตกเครื่อง แลกกับอัลมาตีน้อยลง 1 คืน
+            </p>
           </div>
           <div className={s.card}>
             <h3>ไฟลต์ที่แคปมาเสี่ยงตรงไหน</h3>
-            <p>ทัชเปิดราว 05:05 ต้องออกจากอัคราไม่เกิน 06:45 เพื่อถึงสนามบินก่อนเคาน์เตอร์ปิด 10:35 ถ้ารถติดหรือคิวเข้าทัชยาวจะไม่ทัน และแทบไม่ได้นอนตั้งแต่ลงเครื่อง</p>
+            <p>
+              ทัชเปิดราว 05:05 ต้องออกจากอัคราไม่เกิน 06:45 เพื่อถึงสนามบินก่อนเคาน์เตอร์ปิด
+              10:35 ถ้ารถติดหรือคิวเข้าทัชยาวจะไม่ทัน และแทบไม่ได้นอนตั้งแต่ลงเครื่อง
+            </p>
           </div>
         </div>
       </section>
@@ -312,11 +370,13 @@ export function IndiaAlmatyTrip() {
         </p>
       </footer>
 
-      <a href="#book" className={s.bar} aria-label={`รวมต่อคนประมาณ ${fmt(perHeadRounded)} บาท แก้ตัวเลือก`}>
+      <a
+        href="#book"
+        className={s.bar}
+        aria-label={`รวมต่อคนประมาณ ${fmt(perHeadRounded)} บาท แก้ตัวเลือก`}
+      >
         <span className={s.barText}>
-          <small>
-            {flight.name} · {pax} คน · ไม่รวมที่พัก
-          </small>
+          <small>{flight.name} · 4 คน ห้องละ 2 · ไม่รวมที่พัก</small>
           <b>~{fmt(perHeadRounded)} บาท/คน</b>
         </span>
         <span className={s.barGo}>แก้ตัวเลือก</span>
@@ -351,7 +411,11 @@ function Todo() {
       {TODO.map(([when, what], i) => (
         <li key={i}>
           <label>
-            <input type="checkbox" checked={done[i]} onChange={() => toggle(i)} />
+            <input
+              type="checkbox"
+              checked={done[i]}
+              onChange={() => toggle(i)}
+            />
             <span>
               <b>{when}</b> {what}
             </span>

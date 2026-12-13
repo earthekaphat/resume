@@ -47,6 +47,16 @@ export const TRIPS: Trip[] = [
     highlights: ["Universal Beijing", "Mutianyu Great Wall", "Guijie", "Houhai", "Sanlitun"],
   },
   {
+    slug: "malapascua",
+    city: "Malapascua",
+    country: "Philippines",
+    dates: "29 Apr – 6 May 2027",
+    days: 8,
+    summary: "Scuba diving trip: early-morning thresher shark dives and small island reefs.",
+    href: "",
+    highlights: ["Scuba diving", "Monad Shoal", "Thresher sharks", "Gato Island", "Kimud Shoal"],
+  },
+  {
     slug: "india-almaty",
     city: "Taj Mahal + Almaty",
     country: "India · Kazakhstan",
@@ -60,15 +70,5 @@ export const TRIPS: Trip[] = [
       creditHref: "https://commons.wikimedia.org/wiki/File:Taj_Mahal_Tomb_at_sunrise.JPG",
     },
     highlights: ["Taj Mahal", "Agra Fort", "Shymbulak", "Charyn Canyon", "Kolsai & Kaindy"],
-  },
-  {
-    slug: "malapascua",
-    city: "Malapascua",
-    country: "Philippines",
-    dates: "29 Apr – 6 May 2027",
-    days: 8,
-    summary: "Scuba diving trip: early-morning thresher shark dives and small island reefs.",
-    href: "",
-    highlights: ["Scuba diving", "Monad Shoal", "Thresher sharks", "Gato Island", "Kimud Shoal"],
   },
 ];
