@@ -7,7 +7,6 @@ import {
   AREAS,
   FLIGHTS,
   HOTELS,
-  HOTEL_GROUPS,
   KNOW,
   OTHER_COSTS,
   PLANS,
@@ -16,9 +15,9 @@ import {
   TEMPS,
   TODO,
   PAX,
-  ROOMS,
   hotelLink,
   hotelPerHead,
+  hotelRooms,
   type FlightKey,
   type HotelKey,
 } from "./data";
@@ -173,62 +172,53 @@ export function BeijingTrip() {
         </div>
 
         <h3 className={s.step}>
-          <span>2</span>โรงแรม <small>{PAX} คน {ROOMS} ห้อง ห้องละ 2 คน</small>
+          <span>2</span>โรงแรม <small>{PAX} คน · ห้องละ 2 หรือ 4 คน</small>
         </h3>
         <div role="radiogroup" aria-label="เลือกโรงแรม">
-          {HOTEL_GROUPS.map((g) => (
-            <section key={g.key} className={s.hGroup}>
-              <h4 className={s.hGroupTitle}>
-                {g.title} <small>{g.blurb}</small>
-              </h4>
-              <div className={s.opts}>
-                {(Object.keys(HOTELS) as HotelKey[])
-                  .filter((k) => HOTELS[k].group === g.key)
-                  .map((k) => {
-                    const v = HOTELS[k];
-                    return (
-                      <div key={k} className={s.optWrap}>
-                        <label className={s.opt}>
-                          <input type="radio" name="ht" checked={ht === k} onChange={() => setHt(k)} />
-                          <span className={s.tags}>
-                            <span className={v.best ? s.tag : s.tagAlt}>
-                              {v.best ? "⭐ " : ""}
-                              {v.tag}
-                            </span>
-                            {v.badges?.map((b) => (
-                              <span key={b} className={s.badge}>
-                                {b}
-                              </span>
-                            ))}
-                          </span>
-                          <b className={s.optName}>{v.name}</b>
-                          <span className={s.optDates}>★ {v.rating}</span>
-                          <span className={s.ln}>{v.area}</span>
-                          <span className={s.ln}>{v.room}</span>
-                          <span className={s.ln}>{v.note}</span>
-                          <span className={s.price}>{fmt(hotelPerHead(v, flight))} บาท/คน · 4 คืน</span>
-                        </label>
-                        <div className={s.optLinks}>
-                          <button
-                            type="button"
-                            className={s.onMap}
-                            onClick={() => {
-                              setHt(k);
-                              setFocus({ hotel: k, at: Date.now() });
-                            }}
-                          >
-                            ดูบนแผนที่ →
-                          </button>
-                          <a className={s.ext} href={hotelLink(v, flight)} target="_blank" rel="noopener noreferrer">
-                            ดูรูปบน Trip.com ↗
-                          </a>
-                        </div>
-                      </div>
-                    );
-                  })}
-              </div>
-            </section>
-          ))}
+          <div className={`${s.opts} ${s.opts2}`}>
+            {(Object.keys(HOTELS) as HotelKey[]).map((k) => {
+              const v = HOTELS[k];
+              return (
+                <div key={k} className={s.optWrap}>
+                  <label className={s.opt}>
+                    <input type="radio" name="ht" checked={ht === k} onChange={() => setHt(k)} />
+                    <span className={s.tags}>
+                      <span className={v.best ? s.tag : s.tagAlt}>
+                        {v.best ? "⭐ " : ""}
+                        {v.tag}
+                      </span>
+                      {v.badges?.map((b) => (
+                        <span key={b} className={s.badge}>
+                          {b}
+                        </span>
+                      ))}
+                    </span>
+                    <b className={s.optName}>{v.name}</b>
+                    <span className={s.optDates}>★ {v.rating}</span>
+                    <span className={s.ln}>{v.area}</span>
+                    <span className={s.ln}>{v.room}</span>
+                    <span className={s.ln}>{v.note}</span>
+                    <span className={s.price}>{fmt(hotelPerHead(v, flight))} บาท/คน · 4 คืน</span>
+                  </label>
+                  <div className={s.optLinks}>
+                    <button
+                      type="button"
+                      className={s.onMap}
+                      onClick={() => {
+                        setHt(k);
+                        setFocus({ hotel: v.pin ?? k, at: Date.now() });
+                      }}
+                    >
+                      ดูบนแผนที่ →
+                    </button>
+                    <a className={s.ext} href={hotelLink(v, flight)} target="_blank" rel="noopener noreferrer">
+                      ดูรูปบน Trip.com ↗
+                    </a>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
         <p className={s.note}>รูปโรงแรมเป็นของโรงแรมเอง เลยลิงก์ไปที่ Trip.com แทน ลิงก์จะใส่วันที่ตามไฟลต์ที่เลือกให้</p>
 
@@ -248,7 +238,7 @@ export function BeijingTrip() {
                 </tr>
                 <tr>
                   <td>
-                    โรงแรม 4 คืน (ห้องละ 2 คน {fmt(hotel.price[flight.checkIn])} × {ROOMS} ห้อง หาร {PAX})
+                    โรงแรม 4 คืน (ห้องละ {hotel.perRoom} คน {fmt(hotel.price[flight.checkIn])} × {hotelRooms(hotel)} ห้อง หาร {PAX})
                   </td>
                   <td>{fmt(hotelHead)}</td>
                 </tr>
@@ -297,7 +287,7 @@ export function BeijingTrip() {
 
       <section id="map" className={s.section}>
         <h2 className={s.h2}>แผนที่</h2>
-        <p className={s.sub}>ไอคอนเตียงคือโรงแรม เขียว = น่าจอง ส้ม = สำรอง (ตัวที่เลือกใหญ่ขึ้น) · ป้าย M สีน้ำเงินคือสถานีรถไฟใต้ดินพร้อมเลขสาย · รูปกลมคือที่เที่ยว เลขตรงกับการ์ดใต้แผนที่ · แตะหมุดเพื่อดูรายละเอียด บนมือถือใช้สองนิ้วเลื่อนแผนที่</p>
+        <p className={s.sub}>ไอคอนเตียงสีเขียวคือโรงแรม (ตัวที่เลือกใหญ่ขึ้น) · ป้าย M สีน้ำเงินคือสถานีรถไฟใต้ดินพร้อมเลขสาย · รูปกลมคือที่เที่ยว เลขตรงกับการ์ดใต้แผนที่ · แตะหมุดเพื่อดูรายละเอียด บนมือถือใช้สองนิ้วเลื่อนแผนที่</p>
         <TripMap selected={ht} focus={focus} />
         <ol className={s.areas}>
           {AREAS.map((a) => (

@@ -54,7 +54,6 @@ function bilingual(style: StyleSpecification) {
 export type MapFocus = { n?: number; hotel?: HotelKey; at: number } | null;
 type View = "stay" | "city" | "wide";
 const BOUNDS: Record<View, LngLatBoundsLike> = { stay: STAY, city: CITY, wide: WIDE };
-const TIER = { a: s.mTierA, b: s.mTierB };
 
 export function TripMap({ selected, focus }: { selected: HotelKey; focus: MapFocus }) {
   const box = useRef<HTMLDivElement>(null);
@@ -145,9 +144,10 @@ export function TripMap({ selected, focus }: { selected: HotelKey; focus: MapFoc
 
         for (const k of Object.keys(HOTELS) as HotelKey[]) {
           const h = HOTELS[k];
+          if (h.pin) continue;
           const el = document.createElement("button");
           el.type = "button";
-          el.className = `${s.mHotel} ${TIER[h.group]}`;
+          el.className = `${s.mHotel} ${s.mTierA}`;
           el.setAttribute("aria-label", h.name);
           el.innerHTML = `${BED}<span class="${s.mLabel}"><b>${esc(h.name)}</b><small>${esc(h.tag)}</small></span>`;
           hotelMarkers.current[k] = keep(new ml.Marker({ element: el, anchor: "center" }))
@@ -184,7 +184,8 @@ export function TripMap({ selected, focus }: { selected: HotelKey; focus: MapFoc
   // Highlight the hotel picked above.
   useEffect(() => {
     if (!ready) return;
-    for (const [k, el] of Object.entries(hotelEls.current)) el?.classList.toggle(s.mHotelOn, k === selected);
+    const on = HOTELS[selected].pin ?? selected;
+    for (const [k, el] of Object.entries(hotelEls.current)) el?.classList.toggle(s.mHotelOn, k === on);
   }, [ready, selected]);
 
   // A tap on a numbered card below flies the map to that place.

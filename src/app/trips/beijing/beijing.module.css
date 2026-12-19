@@ -98,10 +98,6 @@
 @media (min-width: 760px) { .opts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 760px) { .opts4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1100px) { .opts4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.hGroup { margin-top: 20px; }
-.hGroup:first-child { margin-top: 4px; }
-.hGroupTitle { margin: 0 0 10px !important; font-size: 16px !important; font-weight: 700; }
-.hGroupTitle small { display: block; color: var(--muted); font-weight: 400; font-size: 13.5px; margin-top: 2px; }
 .optWrap { display: grid; gap: 2px; grid-template-rows: 1fr auto; }
 .opt {
   position: relative; display: flex; flex-direction: column; gap: 3px; cursor: pointer;
@@ -158,9 +154,7 @@
 .mHotel { width: 32px; height: 32px; border-radius: 10px; background: #d63f7c; color: #fff; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.3); opacity: .85; }
 .mHotelOn { width: 42px; height: 42px; opacity: 1; z-index: 2; }
 .mTierA { background: #1e8e5a; }
-.mTierB { background: #e08a1e; }
 .mHotel.mTierA .mLabel b { color: #17714a; }
-.mHotel.mTierB .mLabel b { color: #a8620c; }
 .mHotelOn { outline: 3px solid #1d2a24; outline-offset: 1px; }
 .mMetro { all: unset; position: relative; display: grid; place-items: center; cursor: pointer; width: 22px; height: 22px; border-radius: 6px; background: #1f5fa8; color: #fff; font: 800 12px/1 var(--f-body); border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
 .mMetro .mLabel b { color: #1f5fa8; }
@@ -298,7 +292,7 @@
 .lbThumbs button { flex: none; padding: 0; border: 2px solid transparent; border-radius: 8px; background: none; cursor: pointer; opacity: 0.55; }
 .lbThumbs button[aria-current="true"] { border-color: var(--gold); opacity: 1; }
 .lbThumbs img { display: block; width: 72px; height: 48px; object-fit: cover; border-radius: 6px; }
-@media (min-width: 760px) { .hGroup .opts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 760px) { .opts2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 .hl { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 5px; font-size: 14px; color: var(--muted); }
 .hl li::marker { color: var(--red); }

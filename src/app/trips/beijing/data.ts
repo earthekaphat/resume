@@ -13,8 +13,7 @@ export type Photo = {
 };
 
 export type FlightKey = "mu" | "cx" | "tg" | "ca";
-export type HotelKey = "orange" | "truego" | "enjoy";
-export type HotelGroup = "a" | "b";
+export type HotelKey = "orange" | "truego" | "truego4" | "enjoy";
 
 export type Flight = {
   name: string;
@@ -32,7 +31,6 @@ export type Flight = {
 
 export type Hotel = {
   name: string;
-  group: HotelGroup;
   best: boolean;
   tag: string;
   tripId: number;
@@ -42,8 +40,12 @@ export type Hotel = {
   note: string;
   // Short highlights shown as badges at the top of the card.
   badges?: string[];
-  // Room total for 4 nights, 2 adults, keyed by check-in date. Free cancellation, no breakfast.
+  // People per room: 2, or 4 for TRUE GO's loft.
+  perRoom: 2 | 4;
+  // Room total for 4 nights, keyed by check-in date. Free cancellation, no breakfast.
   price: Record<string, number>;
+  // Another option at the same hotel: share its map pin instead of adding a second one.
+  pin?: HotelKey;
   // WGS84 (converted from the GCJ-02 points Trip.com gives) so the pins sit right on OpenStreetMap.
   lngLat: [number, number];
   pinyin: string;
@@ -106,19 +108,12 @@ export const FLIGHTS: Record<FlightKey, Flight> = {
   },
 };
 
-export const HOTEL_GROUPS: { key: HotelGroup; title: string; blurb: string }[] = [
-  { key: "a", title: "น่าจอง", blurb: "เดินถึงไท่กู่หลี่ไม่เกิน 7 นาที" },
-  { key: "b", title: "สำรอง", blurb: "ติดสถานีรถไฟใต้ดิน ไม่เกิน 150 ม." },
-];
-
 export const PAX = 8;
-export const ROOMS = 4;
 
 // Trip.com, the room picked for each hotel, 2 adults, 4 nights, checked 19 Dec 2026.
 export const HOTELS: Record<HotelKey, Hotel> = {
   orange: {
     name: "Orange Hotel Sanlitun Taikoo Li",
-    group: "a",
     best: true,
     tag: "ใกล้ไท่กู่หลี่สุด",
     tripId: 75225142,
@@ -126,28 +121,43 @@ export const HOTELS: Record<HotelKey, Hotel> = {
     room: "Double Bed Room 17 ตร.ม. · ควีน 1 เตียง · หน้าต่างออกทางเดิน",
     area: "ไท่กู่หลี่ ~300 ม. · สถานี Workers' Stadium สาย 3, 17 ~300 ม. · Tuanjiehu สาย 3, 10 ~700 ม.",
     note: "ห้องเล็ก ไม่มีห้องเตียงแยก ห้องที่ถูกกว่านี้ไม่มีหน้าต่าง",
+    perRoom: 2,
     price: { "2027-02-19": 8573, "2027-02-20": 8573 },
     lngLat: [116.44734, 39.93084],
     pinyin: "Júzi Jiǔdiàn 桔子酒店",
   },
   truego: {
     name: "TRUE GO Hotel Tuanjiehu",
-    group: "a",
     best: true,
     tag: "มีเตียงแยก · รีวิวเยอะสุด",
-    badges: ["🛏️ มีห้อง 4 คน ~3,400/คน"],
     tripId: 72922538,
     rating: "9.5 (7,734 รีวิว)",
     room: "Selected Smart Room 24–26 ตร.ม. · เตียงเดี่ยว 2 เตียง",
     area: "ไท่กู่หลี่ ~500 ม. · สถานี Tuanjiehu สาย 3, 10 ~550 ม. · Workers' Stadium สาย 3, 17 ~600 ม.",
-    note: "มีห้องลอฟต์ 2 ชั้นสำหรับ 4 คน (ควีน 2 เตียง 42–45 ตร.ม.) 13,597 บาท/4 คืน ตกคนละราว 3,400 ถูกกว่าห้อง 2 คน · 8 คนจอง 2 ห้องพอ (ราคาด้านล่างคิดแบบห้องละ 2 คน)",
+    note: "แพงกว่า Orange คนละราว 1,400 แต่ห้องใหญ่กว่าและได้เตียงแยก",
+    perRoom: 2,
     price: { "2027-02-19": 11457, "2027-02-20": 11457 },
     lngLat: [116.45035, 39.92931],
     pinyin: "Qiūguǒ Jiǔdiàn 秋果酒店 · Tuánjiéhú",
   },
+  truego4: {
+    name: "TRUE GO Hotel Tuanjiehu · ห้อง 4 คน",
+    best: true,
+    tag: "ถูกสุด",
+    badges: ["🛏️ ห้องละ 4 คน"],
+    tripId: 72922538,
+    rating: "9.5 (7,734 รีวิว)",
+    room: "Selected Smart Duplex Loft 2 ชั้น 42–45 ตร.ม. · ควีน 2 เตียง (1.8 ม. + 1.5 ม.) · หน้าต่างออกทางเดิน",
+    area: "โรงแรมเดียวกับตัวเลือกห้อง 2 คน · ไท่กู่หลี่ ~500 ม. · สถานี Tuanjiehu สาย 3, 10 ~550 ม.",
+    note: "นอนเตียงละ 2 คน ห้องน้ำเดียวใช้ 4 คน · 8 คนจอง 2 ห้อง · ราคานี้เป็นโปรลด 38% ตอนเช็กเหลือ 5 ห้อง",
+    perRoom: 4,
+    price: { "2027-02-19": 13597, "2027-02-20": 13597 },
+    lngLat: [116.45035, 39.92931],
+    pinyin: "Qiūguǒ Jiǔdiàn 秋果酒店 · Tuánjiéhú",
+    pin: "truego",
+  },
   enjoy: {
     name: "Enjoy Hotel Tuanjiehu",
-    group: "b",
     best: false,
     tag: "ติดสถานี",
     badges: ["🚽 ชักโครกอัจฉริยะ ฉีดล้างได้"],
@@ -156,6 +166,7 @@ export const HOTELS: Record<HotelKey, Hotel> = {
     room: "Business Queen 18 ตร.ม. · ควีน 1 เตียง · มีหน้าต่าง · ของว่างฟรี 20:00–24:00",
     area: "สถานี Tuanjiehu สาย 3, 10 ~100 ม. · ไท่กู่หลี่ ~700 ม. (เดิน 10 นาที)",
     note: "รีวิวบอกว่ารอบๆ ไม่มีร้านสะดวกซื้อหรือร้านอาหารเช้า",
+    perRoom: 2,
     price: { "2027-02-19": 9879, "2027-02-20": 10549 },
     lngLat: [116.45615, 39.93152],
     pinyin: "Yǐnzhuó Jiǔdiàn 隐卓酒店",
@@ -181,9 +192,10 @@ export const OTHER_COSTS: [string, number][] = [
   ["พระราชวังต้องห้าม จิ่งซาน พระราชวังฤดูร้อน และอื่นๆ", 700],
 ];
 
-export const hotelPerHead = (h: Hotel, f: Flight) => (h.price[f.checkIn] * ROOMS) / PAX;
+export const hotelRooms = (h: Hotel) => Math.ceil(PAX / h.perRoom);
+export const hotelPerHead = (h: Hotel, f: Flight) => (h.price[f.checkIn] * hotelRooms(h)) / PAX;
 export const hotelLink = (h: Hotel, f: Flight) =>
-  `https://th.trip.com/hotels/detail/?cityId=1&hotelId=${h.tripId}&checkIn=${f.checkIn}&checkOut=${f.checkOut}&adult=2&crn=1&curr=THB`;
+  `https://th.trip.com/hotels/detail/?cityId=1&hotelId=${h.tripId}&checkIn=${f.checkIn}&checkOut=${f.checkOut}&adult=${h.perRoom}&crn=1&curr=THB`;
 
 export const SPOTS: { key: string; name: string; pinyin: string; blurb: string; highlights?: string[] }[] = [
   {
