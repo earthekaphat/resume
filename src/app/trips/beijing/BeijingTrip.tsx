@@ -15,13 +15,10 @@ import {
   SPOTS,
   TEMPS,
   TODO,
+  PAX,
+  ROOMS,
   hotelLink,
   hotelPerHead,
-  hasSize,
-  roomPrice,
-  roomSplit,
-  roomText,
-  type RoomSize,
   type FlightKey,
   type HotelKey,
 } from "./data";
@@ -30,6 +27,11 @@ import { TripMap, type MapFocus } from "./TripMap";
 
 const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
 const OTHER_SUM = OTHER_COSTS.reduce((a, [, v]) => a + v, 0);
+// Cheapest and dearest total per head over every flight and every hotel we still recommend.
+const TOTALS = (Object.keys(FLIGHTS) as FlightKey[]).flatMap((f) =>
+  (Object.keys(HOTELS) as HotelKey[]).filter((h) => HOTELS[h].group !== "cut").map((h) => FLIGHTS[f].price + hotelPerHead(HOTELS[h], FLIGHTS[f]) + OTHER_SUM),
+);
+const BUDGET = `~${fmt(Math.round(Math.min(...TOTALS) / 100) * 100)}–${fmt(Math.round(Math.max(...TOTALS) / 100) * 100)}`;
 
 const SECTIONS = [
   ["see", "ที่เที่ยว"],
@@ -42,16 +44,13 @@ const SECTIONS = [
 
 export function BeijingTrip() {
   const [fl, setFl] = useState<FlightKey>("mu");
-  const [ht, setHt] = useState<HotelKey>("homeinn");
-  const [pax, setPax] = useState(6);
-  const [size, setSize] = useState<RoomSize>(3);
+  const [ht, setHt] = useState<HotelKey>("orange");
   const [open, setOpen] = useState<string | null>(null);
   const [focus, setFocus] = useState<MapFocus>(null);
 
   const flight = FLIGHTS[fl];
   const hotel = HOTELS[ht];
-  const hotelHead = hotelPerHead(hotel, flight, pax, size);
-  const split = roomSplit(pax, size);
+  const hotelHead = hotelPerHead(hotel, flight);
   const fixedHead = flight.price + hotelHead;
   const perHead = fixedHead + OTHER_SUM;
   const perHeadRounded = Math.round(perHead / 100) * 100;
@@ -75,18 +74,18 @@ export function BeijingTrip() {
         <Image src={GALLERY.wall[0].src} alt="" fill priority sizes="100vw" className={s.heroImg} />
         <div className={s.heroShade} />
         <div className={s.heroBody}>
-          <p className={s.kicker}>แก๊งเพื่อน 6–8 คน · หยุดยาวมาฆบูชา · ไม่เน้นวัด</p>
+          <p className={s.kicker}>แก๊งเพื่อน 8 คน · พักซานหลี่ถุน · หยุดยาวมาฆบูชา · ไม่เน้นวัด</p>
           <h1 className={s.title}>
             ปักกิ่ง 5 วัน 4 คืน
             <span>ก.พ. 2570</span>
           </h1>
           <p className={s.lede}>
-            4 ไฟลต์กับ 8 โรงแรม (4 ย่าน) ให้แก๊งโหวต กดเลือกแล้วราคากับกำหนดการเปลี่ยนตาม ได้ไปทั้งกำแพงเมืองจีนและ Universal แถมเจอเทศกาลโคมไฟวันเสาร์
+            4 ไฟลต์กับ 7 โรงแรมแถวซานหลี่ถุนให้แก๊งโหวต กดเลือกแล้วราคากับกำหนดการเปลี่ยนตาม ได้ไปทั้งกำแพงเมืองจีนและ Universal แถมเจอเทศกาลโคมไฟวันเสาร์
           </p>
           <dl className={s.facts}>
             <div>
               <dt>งบต่อคน</dt>
-              <dd>~25,600–31,500</dd>
+              <dd>{BUDGET}</dd>
             </div>
             <div>
               <dt>ลางาน</dt>
@@ -148,7 +147,7 @@ export function BeijingTrip() {
 
       <section id="book" className={s.section}>
         <h2 className={s.h2}>เลือกไฟลต์กับโรงแรม</h2>
-        <p className={s.sub}>ราคาตั๋วรวมโหลดกระเป๋า 23 กก. แล้ว ราคาตั๋วเช็กวันที่ 13 ธ.ค. 2569 ราคาโรงแรมเช็ก 13 ธ.ค. 2569 ทุกโรงแรมเดินถึงสถานีรถไฟใต้ดินไม่เกิน 500 ม.</p>
+        <p className={s.sub}>ราคาตั๋วรวมโหลดกระเป๋า 23 กก. แล้ว เช็กวันที่ 13 ธ.ค. 2569 · ราคาโรงแรมเช็ก 19 ธ.ค. 2569 ห้องละ 2 คน ยกเลิกฟรี ไม่รวมอาหารเช้า</p>
 
         <h3 className={s.step}>
           <span>1</span>ไฟลต์ <small>ทุกแบบลางาน 2 วัน</small>
@@ -174,32 +173,8 @@ export function BeijingTrip() {
         </div>
 
         <h3 className={s.step}>
-          <span>2</span>โรงแรม
+          <span>2</span>โรงแรมแถวซานหลี่ถุน <small>{PAX} คน {ROOMS} ห้อง ห้องละ 2 คน</small>
         </h3>
-        <div className={s.seg} role="radiogroup" aria-label="นอนห้องละกี่คน">
-          {([2, 3, 4] as RoomSize[]).map((n) => (
-            <label key={n}>
-              <input
-                type="radio"
-                name="size"
-                checked={size === n}
-                onChange={() => {
-                  setSize(n);
-                  if (!hasSize(HOTELS[ht], n)) setHt("truego");
-                }}
-              />
-              ห้องละ {n} คน
-            </label>
-          ))}
-        </div>
-        <p className={s.note}>
-          {size === 2
-            ? "ห้อง 2 คนเลือกแบบเตียงเดี่ยว 2 เตียงให้ แพงกว่าห้อง 3 คนต่อหัวราว 15–35%"
-            : size === 4
-              ? "ห้อง 4 คนมีแค่ 3 โรงแรม ส่วนใหญ่เป็นห้องดูเพล็กซ์ 2 ชั้น เตียงควีน 2 เตียง (นอนเตียงละ 2 คน)"
-              : "ห้องแฟมิลี่ 3 คน ส่วนใหญ่เป็นเตียงใหญ่ 1 + เตียงเดี่ยว 1"}
-          {pax % size !== 0 ? ` · ${pax} คนแบ่งเป็นห้อง ${split.join(" + ")} คน` : ""}
-        </p>
         <div role="radiogroup" aria-label="เลือกโรงแรม">
           {HOTEL_GROUPS.map((g) => (
             <section key={g.key} className={s.hGroup}>
@@ -211,11 +186,10 @@ export function BeijingTrip() {
                   .filter((k) => HOTELS[k].group === g.key)
                   .map((k) => {
                     const v = HOTELS[k];
-                    const ok = hasSize(v, size);
                     return (
-                      <div key={k} className={`${s.optWrap} ${ok ? "" : s.optOff}`}>
+                      <div key={k} className={`${s.optWrap} ${v.group === "cut" ? s.optCut : ""}`}>
                         <label className={s.opt}>
-                          <input type="radio" name="ht" checked={ht === k} disabled={!ok} onChange={() => setHt(k)} />
+                          <input type="radio" name="ht" checked={ht === k} onChange={() => setHt(k)} />
                           <span className={v.best ? s.tag : s.tagAlt}>
                             {v.best ? "⭐ " : ""}
                             {v.tag}
@@ -223,12 +197,25 @@ export function BeijingTrip() {
                           <b className={s.optName}>{v.name}</b>
                           <span className={s.optDates}>★ {v.rating}</span>
                           <span className={s.ln}>{v.area}</span>
-                          <span className={s.ln}>{roomText(v, size)}</span>
-                          <span className={s.price}>{ok ? `${fmt(hotelPerHead(v, flight, pax, size))} บาท/คน · 4 คืน` : "ไม่มีห้อง 4 คน"}</span>
+                          <span className={s.ln}>{v.room}</span>
+                          <span className={s.ln}>{v.note}</span>
+                          <span className={s.price}>{fmt(hotelPerHead(v, flight))} บาท/คน · 4 คืน</span>
                         </label>
-                        <a className={s.ext} href={hotelLink(v, flight, size)} target="_blank" rel="noopener noreferrer">
-                          ดูรูปโรงแรมบน Trip.com ↗
-                        </a>
+                        <div className={s.optLinks}>
+                          <button
+                            type="button"
+                            className={s.onMap}
+                            onClick={() => {
+                              setHt(k);
+                              setFocus({ hotel: k, at: Date.now() });
+                            }}
+                          >
+                            ดูบนแผนที่ →
+                          </button>
+                          <a className={s.ext} href={hotelLink(v, flight)} target="_blank" rel="noopener noreferrer">
+                            ดูรูปบน Trip.com ↗
+                          </a>
+                        </div>
                       </div>
                     );
                   })}
@@ -237,18 +224,6 @@ export function BeijingTrip() {
           ))}
         </div>
         <p className={s.note}>รูปโรงแรมเป็นของโรงแรมเอง เลยลิงก์ไปที่ Trip.com แทน ลิงก์จะใส่วันที่ตามไฟลต์ที่เลือกให้</p>
-
-        <h3 className={s.step}>
-          <span>3</span>จำนวนคน
-        </h3>
-        <div className={s.seg} role="radiogroup" aria-label="จำนวนคน">
-          {[6, 8].map((n) => (
-            <label key={n}>
-              <input type="radio" name="pax" checked={pax === n} onChange={() => setPax(n)} />
-              {n} คน ({roomSplit(n, size).length} ห้อง)
-            </label>
-          ))}
-        </div>
 
         <div className={s.calc} id="sum">
           <div className={s.card}>
@@ -266,10 +241,7 @@ export function BeijingTrip() {
                 </tr>
                 <tr>
                   <td>
-                    โรงแรม 4 คืน ({[...new Set(split)]
-                      .map((n) => `ห้อง ${n} คน ${fmt(roomPrice(hotel, n, flight.checkIn))} × ${split.filter((x) => x === n).length}`)
-                      .join(" + ")}{" "}
-                    หาร {pax})
+                    โรงแรม 4 คืน (ห้องละ 2 คน {fmt(hotel.price[flight.checkIn])} × {ROOMS} ห้อง หาร {PAX})
                   </td>
                   <td>{fmt(hotelHead)}</td>
                 </tr>
@@ -307,7 +279,7 @@ export function BeijingTrip() {
               <b>~{fmt(perHeadRounded)} บาท</b>
             </div>
             <span>
-              ทั้งแก๊ง {pax} คน ~{fmt(Math.round((perHead * pax) / 1000) * 1000)} บาท
+              ทั้งแก๊ง {PAX} คน ~{fmt(Math.round((perHead * PAX) / 1000) * 1000)} บาท
             </span>
             <small>
               {flight.estimate ? "* ราคา Air China เป็นค่าประมาณ ต้องเช็กอีกทีตอนจอง · " : ""}ไม่รวม Universal Express Pass (บน Klook แพงกว่าบัตรปกติราว 4,900) กับค่าบาร์
@@ -318,7 +290,7 @@ export function BeijingTrip() {
 
       <section id="map" className={s.section}>
         <h2 className={s.h2}>แผนที่</h2>
-        <p className={s.sub}>รูปกลมคือที่เที่ยว เลขตรงกับการ์ดใต้แผนที่ (ปัดซ้ายขวาบนมือถือ) ไอคอนเตียงคือโรงแรม (ตัวที่เลือกเป็นสีแดง) แตะหมุดเพื่อดูรายละเอียด บนมือถือใช้สองนิ้วเลื่อนแผนที่</p>
+        <p className={s.sub}>ไอคอนเตียงคือโรงแรม เขียว = น่าจอง ส้ม = สำรอง เทา = ตัด (ตัวที่เลือกใหญ่ขึ้น) · ป้าย M สีน้ำเงินคือสถานีรถไฟใต้ดินพร้อมเลขสาย · รูปกลมคือที่เที่ยว เลขตรงกับการ์ดใต้แผนที่ · แตะหมุดเพื่อดูรายละเอียด บนมือถือใช้สองนิ้วเลื่อนแผนที่</p>
         <TripMap selected={ht} focus={focus} />
         <ol className={s.areas}>
           {AREAS.map((a) => (
@@ -461,7 +433,7 @@ export function BeijingTrip() {
       <a href="#book" className={s.bar} aria-label={`รวมต่อคนประมาณ ${fmt(perHeadRounded)} บาท แก้ตัวเลือก`}>
         <span className={s.barText}>
           <small>
-            {flight.name} · {hotel.name} · {pax} คน
+            {flight.name} · {hotel.name} · {PAX} คน
           </small>
           <b>~{fmt(perHeadRounded)} บาท/คน</b>
         </span>

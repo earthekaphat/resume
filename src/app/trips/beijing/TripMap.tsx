@@ -4,7 +4,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import type { Map as MLMap, Marker, Popup, LngLatBoundsLike, StyleSpecification } from "maplibre-gl";
 import { useEffect, useRef, useState } from "react";
 import s from "./beijing.module.css";
-import { AREAS, FAR, HOTELS, type HotelKey } from "./data";
+import { AREAS, FAR, HOTELS, METRO, type HotelKey } from "./data";
 
 // Free vector tiles, no key needed: https://openfreemap.org
 const STYLE = "https://tiles.openfreemap.org/styles/liberty";
@@ -12,6 +12,11 @@ const STYLE = "https://tiles.openfreemap.org/styles/liberty";
 const CITY: LngLatBoundsLike = [
   [116.378, 39.84],
   [116.5, 39.995],
+];
+// The Sanlitun hotels and their subway stations. JI (Sanyuanqiao) and JianGuo (Wangfujing) show under "ในเมือง".
+const STAY: LngLatBoundsLike = [
+  [116.4375, 39.9185],
+  [116.4600, 39.9375],
 ];
 const WIDE: LngLatBoundsLike = [
   [116.25, 39.49],
@@ -46,16 +51,20 @@ function bilingual(style: StyleSpecification) {
   return style;
 }
 
-export type MapFocus = { n: number; at: number } | null;
+export type MapFocus = { n?: number; hotel?: HotelKey; at: number } | null;
+type View = "stay" | "city" | "wide";
+const BOUNDS: Record<View, LngLatBoundsLike> = { stay: STAY, city: CITY, wide: WIDE };
+const TIER = { a: s.mTierA, b: s.mTierB, cut: s.mTierCut };
 
 export function TripMap({ selected, focus }: { selected: HotelKey; focus: MapFocus }) {
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<MLMap | null>(null);
   const hotelEls = useRef<Partial<Record<HotelKey, HTMLElement>>>({});
+  const hotelMarkers = useRef<Partial<Record<HotelKey, Marker>>>({});
   const spotMarkers = useRef<Record<number, Marker>>({});
   const allMarkers = useRef<Marker[]>([]);
   const [failed, setFailed] = useState(false);
-  const [view, setView] = useState<"city" | "wide">("city");
+  const [view, setView] = useState<View>("stay");
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -69,7 +78,7 @@ export function TripMap({ selected, focus }: { selected: HotelKey; focus: MapFoc
         m = new ml.Map({
           container: box.current,
           style,
-          bounds: CITY,
+          bounds: STAY,
           fitBoundsOptions: { padding: 24 },
           cooperativeGestures: true,
           attributionControl: { compact: true },
@@ -122,16 +131,28 @@ export function TripMap({ selected, focus }: { selected: HotelKey; focus: MapFoc
             .addTo(m);
         }
 
+        for (const st of METRO) {
+          const el = document.createElement("button");
+          el.type = "button";
+          el.className = s.mMetro;
+          el.setAttribute("aria-label", `สถานี ${st.name} ${st.lines}`);
+          el.innerHTML = `M<span class="${s.mLabel}"><b>${esc(st.name)}</b><small>${esc(st.zh)} · ${esc(st.lines)}</small></span>`;
+          keep(new ml.Marker({ element: el, anchor: "center" }))
+            .setLngLat(st.lngLat)
+            .setPopup(popup(`<div class="${s.pop}"><b>สถานี ${esc(st.name)}</b><small>${esc(st.zh)}</small><p>${esc(st.lines)}</p></div>`))
+            .addTo(m);
+        }
+
         for (const k of Object.keys(HOTELS) as HotelKey[]) {
           const h = HOTELS[k];
           const el = document.createElement("button");
           el.type = "button";
-          el.className = s.mHotel;
+          el.className = `${s.mHotel} ${TIER[h.group]}`;
           el.setAttribute("aria-label", h.name);
-          el.innerHTML = `${BED}<span class="${s.mLabel}"><b>${esc(h.name)}</b><small>${esc(h.pinyin)}</small></span>`;
-          keep(new ml.Marker({ element: el, anchor: "center" }))
+          el.innerHTML = `${BED}<span class="${s.mLabel}"><b>${esc(h.name)}</b><small>${esc(h.tag)}</small></span>`;
+          hotelMarkers.current[k] = keep(new ml.Marker({ element: el, anchor: "center" }))
             .setLngLat(h.lngLat)
-            .setPopup(popup(`<div class="${s.pop}"><b>${esc(h.name)}</b><small>★ ${esc(h.rating)}</small><p>${esc(h.area)}</p></div>`))
+            .setPopup(popup(`<div class="${s.pop}"><b>${esc(h.name)}</b><small>★ ${esc(h.rating)} · ${esc(h.tag)}</small><p>${esc(h.area)}</p></div>`))
             .addTo(m);
           hotelEls.current[k] = el;
         }
@@ -170,25 +191,30 @@ export function TripMap({ selected, focus }: { selected: HotelKey; focus: MapFoc
   useEffect(() => {
     const m = map.current;
     if (!focus || !m) return;
-    const mk = spotMarkers.current[focus.n];
+    const mk = focus.hotel ? hotelMarkers.current[focus.hotel] : focus.n ? spotMarkers.current[focus.n] : undefined;
     if (!mk) return;
+    for (const other of allMarkers.current) if (other !== mk && other.getPopup()?.isOpen()) other.togglePopup();
     box.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-    // Put the pin low in the frame so its photo card opens above it.
-    m.flyTo({ center: mk.getLngLat(), zoom: 14.5, duration: 900, offset: [0, Math.min(150, m.getContainer().clientHeight * 0.3)] });
+    // Put the pin low in the frame so its card opens above it.
+    m.flyTo({ center: mk.getLngLat(), zoom: focus.hotel ? 15.2 : 14.5, duration: 900, offset: [0, Math.min(150, m.getContainer().clientHeight * 0.3)] });
     m.once("moveend", () => {
       if (!mk.getPopup()?.isOpen()) mk.togglePopup();
     });
   }, [focus]);
 
-  const fit = (v: "city" | "wide") => {
+  const fit = (v: View) => {
     setView(v);
     for (const mk of allMarkers.current) if (mk.getPopup()?.isOpen()) mk.togglePopup();
-    map.current?.fitBounds(v === "city" ? CITY : WIDE, { padding: 30, duration: 800 });
+    map.current?.fitBounds(BOUNDS[v], { padding: 30, duration: 800 });
   };
 
   return (
     <div className={s.mapWrap}>
       <div className={s.seg} role="radiogroup" aria-label="มุมมองแผนที่">
+        <label>
+          <input type="radio" name="map-view" checked={view === "stay"} onChange={() => fit("stay")} />
+          โรงแรม + สถานี
+        </label>
         <label>
           <input type="radio" name="map-view" checked={view === "city"} onChange={() => fit("city")} />
           ในเมือง

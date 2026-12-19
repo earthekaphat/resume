@@ -1,4 +1,5 @@
-// Beijing, Feb 2027 (Makha Bucha long weekend). Flight prices checked 13 Dec 2026, hotels 13 Dec 2026.
+// Beijing, Feb 2027 (Makha Bucha long weekend). 8 people, 2 a room, staying around Sanlitun.
+// Flight prices checked 13 Dec 2026, hotels 19 Dec 2026.
 
 export type Photo = {
   src: string;
@@ -12,8 +13,8 @@ export type Photo = {
 };
 
 export type FlightKey = "mu" | "cx" | "tg" | "ca";
-export type HotelKey = "jianguo" | "yoo" | "super8" | "truego" | "homeinn" | "ji" | "hanting" | "huiting";
-export type HotelGroup = "wfj" | "slt" | "mid" | "far";
+export type HotelKey = "orange" | "truego" | "enjoy" | "truegoc" | "qiuguo" | "ji" | "jianguo";
+export type HotelGroup = "a" | "b" | "cut";
 
 export type Flight = {
   name: string;
@@ -35,16 +36,13 @@ export type Hotel = {
   best: boolean;
   tag: string;
   tripId: number;
-  tripSlug: string;
   rating: string;
   room: string;
   area: string;
-  // Room total for 4 nights, keyed by check-in date, 3 people per room.
+  note: string;
+  // Room total for 4 nights, 2 adults, keyed by check-in date. Free cancellation, no breakfast.
   price: Record<string, number>;
-  // Cheapest twin (2 single beds) room, same keys. Checked for 20–24 Feb.
-  room2: { price: Record<string, number>; room: string };
-  // Only some hotels have a room that sleeps 4.
-  room4?: { price: Record<string, number>; room: string };
+  // WGS84 (converted from the GCJ-02 points Trip.com gives) so the pins sit right on OpenStreetMap.
   lngLat: [number, number];
   pinyin: string;
 };
@@ -107,138 +105,128 @@ export const FLIGHTS: Record<FlightKey, Flight> = {
 };
 
 export const HOTEL_GROUPS: { key: HotelGroup; title: string; blurb: string }[] = [
-  { key: "wfj", title: "หวังฝูจิ่ง", blurb: "กลางเมืองที่สุด เดินไปพระราชวังได้" },
-  { key: "slt", title: "ซานหลี่ถุน", blurb: "ย่านกินดื่ม ห้าง บาร์" },
-  { key: "mid", title: "ระหว่างสองย่าน", blurb: "ไปได้ทั้งสองฝั่ง ใกล้กุ่ยเจีย" },
-  { key: "far", title: "ห่างออกมา", blurb: "ประหยัดสุด ห้องยังดี นั่งรถไฟใต้ดินเข้าเมือง 20–30 นาที" },
+  { key: "a", title: "น่าจอง", blurb: "เดินถึงไท่กู่หลี่ไม่เกิน 7 นาที" },
+  { key: "b", title: "สำรอง", blurb: "ติดรถไฟใต้ดิน แต่เดินไปไท่กู่หลี่ไกลกว่า" },
+  { key: "cut", title: "ตัดออก", blurb: "เก็บไว้เทียบ ไม่แนะนำ" },
 ];
 
-// Prices: Trip.com, cheapest room for 3 adults, 4 nights, checked 13 Dec 2026.
+export const PAX = 8;
+export const ROOMS = 4;
+
+// Trip.com, the room picked for each hotel, 2 adults, 4 nights, checked 19 Dec 2026.
 export const HOTELS: Record<HotelKey, Hotel> = {
-  jianguo: {
-    name: "JianGuo Hidden Hotel",
-    group: "wfj",
+  orange: {
+    name: "Orange Hotel Sanlitun Taikoo Li",
+    group: "a",
     best: true,
-    tag: "ติดสถานีสุด",
-    tripId: 80943188,
-    tripSlug: "jianguo-hidden-hotel",
-    rating: "9.4 (3,323 รีวิว)",
-    room: "ห้องแฟมิลี่ 26–28 ตร.ม. · ควีน + เดี่ยว · รวมอาหารเช้า 1 ที่",
-    area: "สถานี Jinyu Hutong สาย 8 · 100 ม. · ถนนหวังฝูจิ่งไม่ถึง 100 ม.",
-    price: { "2027-02-19": 16732, "2027-02-20": 16732 },
-    room2: { price: { "2027-02-19": 13947, "2027-02-20": 13947 }, room: "ห้องเตียงแฝด 16–23 ตร.ม. · เตียงเดี่ยว 2 เตียง · ไม่มีหน้าต่าง" },
-    lngLat: [116.4129, 39.9157],
-    pinyin: "Jīnyú Hútòng 金鱼胡同",
-  },
-  yoo: {
-    name: "Hotel Yoo",
-    group: "wfj",
-    best: false,
-    tag: "รีวิวเยอะสุด",
-    tripId: 431651,
-    tripSlug: "hotel-yoo",
-    rating: "9.6 (13,643 รีวิว)",
-    room: "ห้องแฟมิลี่ 36 ตร.ม. · เตียงใหญ่ + โซฟาเบด · ไม่มีหน้าต่าง (สวีทมีหน้าต่างแพงขึ้นราว 3,000)",
-    area: "สถานี Tian'anmen East สาย 1 · 490 ม. · ถนนหวังฝูจิ่ง 410 ม.",
-    price: { "2027-02-19": 17579, "2027-02-20": 17579 },
-    room2: { price: { "2027-02-19": 13181, "2027-02-20": 13181 }, room: "ห้องเตียงแฝด 18 ตร.ม. · เตียงเดี่ยว 2 เตียง" },
-    room4: { price: { "2027-02-19": 25915, "2027-02-20": 25915 }, room: "ห้องสำหรับ 4 คน 40 ตร.ม. · 4 เตียง · มีหน้าต่าง" },
-    lngLat: [116.4057, 39.9099],
-    pinyin: "Tiān'ānmén Dōng 天安门东",
-  },
-  super8: {
-    name: "Super 8 Tuanjiehu",
-    group: "slt",
-    best: true,
-    tag: "คุ้มสุดในย่าน",
-    tripId: 77041399,
-    tripSlug: "super-8-hotel",
-    rating: "9.6 (2,327 รีวิว)",
-    room: "ห้องสำหรับ 3 คน (ดูขนาดห้องในลิงก์)",
-    area: "สถานี Tuanjiehu สาย 10 · 500 ม. · ย่านซานหลี่ถุน 520 ม.",
-    price: { "2027-02-19": 12862, "2027-02-20": 12862 },
-    room2: { price: { "2027-02-19": 9685, "2027-02-20": 9685 }, room: "ห้องสมาร์ทบิสสิเนส 18–23 ตร.ม. · เตียงเดี่ยว 2 เตียง · มีหน้าต่าง" },
-    lngLat: [116.4657, 39.9365],
-    pinyin: "Tuánjiéhú 团结湖",
+    tag: "ใกล้ไท่กู่หลี่สุด",
+    tripId: 75225142,
+    rating: "9.3 (2,590 รีวิว)",
+    room: "Double Bed Room 17 ตร.ม. · ควีน 1 เตียง · หน้าต่างออกทางเดิน",
+    area: "ไท่กู่หลี่ ~300 ม. · สถานี Workers' Stadium สาย 3, 17 ~300 ม. · Tuanjiehu สาย 3, 10 ~700 ม.",
+    note: "ห้องเล็ก ไม่มีห้องเตียงแยก ห้องที่ถูกกว่านี้ไม่มีหน้าต่าง",
+    price: { "2027-02-19": 8573, "2027-02-20": 8573 },
+    lngLat: [116.44734, 39.93084],
+    pinyin: "Júzi Jiǔdiàn 桔子酒店",
   },
   truego: {
-    name: "TRUE GO Hotel",
-    group: "slt",
-    best: false,
-    tag: "ติดไท่กู่หลี่",
-    tripId: 72922538,
-    tripSlug: "true-go-hotel",
-    rating: "9.5 (7,687 รีวิว)",
-    room: "ห้องสำหรับ 3 คน (ดูขนาดห้องในลิงก์)",
-    area: "สถานี Tuanjiehu สาย 10 · 450 ม. · เดินไปไท่กู่หลี่ได้",
-    price: { "2027-02-19": 15724, "2027-02-20": 15724 },
-    room2: { price: { "2027-02-19": 13250, "2027-02-20": 13250 }, room: "ซีเล็คท์สมาร์ท 24–26 ตร.ม. · เตียงเดี่ยว 2 เตียง" },
-    room4: { price: { "2027-02-19": 15724, "2027-02-20": 15724 }, room: "ลอฟท์ดูเพล็กซ์ 2 ชั้น 42–45 ตร.ม. · ควีน 2 เตียง" },
-    lngLat: [116.4565, 39.9307],
-    pinyin: "Sānlǐtún 三里屯",
-  },
-  homeinn: {
-    name: "Homeinn Plus Dongzhimen",
-    group: "mid",
+    name: "TRUE GO Hotel Tuanjiehu",
+    group: "a",
     best: true,
-    tag: "คุ้มสุดโดยรวม",
-    tripId: 106557482,
-    tripSlug: "homeinn-plus-hotel",
-    rating: "9.6 (2,617 รีวิว)",
-    room: "ห้องแฟมิลี่ 25–28 ตร.ม. · เตียงใหญ่ + เดี่ยว",
-    area: "สถานี Dongzhimen สาย 2, 13 · 420 ม. · มีรถไฟตรงไปสนามบิน PEK",
-    price: { "2027-02-19": 13472, "2027-02-20": 12701 },
-    room2: { price: { "2027-02-19": 11685, "2027-02-20": 10938 }, room: "ห้อง 2 เตียง 22–24 ตร.ม. · เตียงเดี่ยว 2 เตียง · ไม่มีหน้าต่าง" },
-    lngLat: [116.4401, 39.9408],
-    pinyin: "Dōngzhímén 东直门",
+    tag: "มีเตียงแยก · รีวิวเยอะสุด",
+    tripId: 72922538,
+    rating: "9.5 (7,734 รีวิว)",
+    room: "Selected Smart Room 24–26 ตร.ม. · เตียงเดี่ยว 2 เตียง",
+    area: "ไท่กู่หลี่ ~500 ม. · สถานี Tuanjiehu สาย 3, 10 ~550 ม. · Workers' Stadium สาย 3, 17 ~600 ม.",
+    note: "แพงกว่า Orange คนละราว 1,400 แต่ห้องใหญ่กว่า เหมาะกับเพื่อนที่ไม่อยากนอนเตียงเดียวกัน",
+    price: { "2027-02-19": 11457, "2027-02-20": 11457 },
+    lngLat: [116.45035, 39.92931],
+    pinyin: "Qiūguǒ Jiǔdiàn 秋果酒店 · Tuánjiéhú",
+  },
+  enjoy: {
+    name: "Enjoy Hotel Tuanjiehu",
+    group: "b",
+    best: false,
+    tag: "ติดสถานี",
+    tripId: 80918327,
+    rating: "9.6 (3,490 รีวิว)",
+    room: "Business Queen 18 ตร.ม. · ควีน 1 เตียง · มีหน้าต่าง · ของว่างฟรี 20:00–24:00",
+    area: "สถานี Tuanjiehu สาย 3, 10 ~100 ม. · ไท่กู่หลี่ ~700 ม. (เดิน 10 นาที)",
+    note: "รีวิวบอกว่ารอบๆ ไม่มีร้านสะดวกซื้อหรือร้านอาหารเช้า",
+    price: { "2027-02-19": 9879, "2027-02-20": 10549 },
+    lngLat: [116.45615, 39.93152],
+    pinyin: "Yǐnzhuó Jiǔdiàn 隐卓酒店",
+  },
+  truegoc: {
+    name: "TRUE GO Hotel Chaoyangmen",
+    group: "b",
+    best: false,
+    tag: "ถูกสุด",
+    tripId: 54527609,
+    rating: "9.6 (2,528 รีวิว)",
+    room: "Smart Bedroom 15–18 ตร.ม. · เตียงคู่ 1 เตียง · มีหน้าต่าง",
+    area: "สถานี Dongdaqiao สาย 6 ~500 ม. (สาย 6 ไปหนานหลัวกู่เซี่ยงได้ตรง) · ไท่กู่หลี่ ~1.6 กม.",
+    note: "ห้องเล็ก Trip.com เขียนว่าใกล้ Sanlitun แต่จริงๆ ห่างไท่กู่หลี่ราว 20 นาทีเดิน",
+    price: { "2027-02-19": 7682, "2027-02-20": 7779 },
+    lngLat: [116.43944, 39.92069],
+    pinyin: "Qiūguǒ Jiǔdiàn 秋果酒店 · Cháoyángmén",
+  },
+  qiuguo: {
+    name: "Qiuguo Hotel Dongdaqiao",
+    group: "cut",
+    best: false,
+    tag: "ตัด",
+    tripId: 132359488,
+    rating: "9.6 (499 รีวิว)",
+    room: "Hollywood Twin 24–26 ตร.ม. · เตียงเดี่ยว 2 เตียง · มีหน้าต่าง",
+    area: "สถานี Dongdaqiao สาย 6 ~250 ม. · ไท่กู่หลี่ ~1.3 กม.",
+    note: "ราคาเท่า TRUE GO Tuanjiehu แต่ไกลกว่า และเพิ่งเปิด รีวิวยังน้อย",
+    price: { "2027-02-19": 11432, "2027-02-20": 11432 },
+    lngLat: [116.44323, 39.92289],
+    pinyin: "Qiūguǒ Jiǔdiàn 秋果酒店 · Dōngdàqiáo",
   },
   ji: {
-    name: "JI Hotel Chaoyangmen",
-    group: "mid",
+    name: "JI Hotel Yansha Sanyuanqiao",
+    group: "cut",
     best: false,
-    tag: "ใกล้สถานีสุดในกลุ่ม",
-    tripId: 1004426,
-    tripSlug: "ji-hotel",
-    rating: "9.5 (4,375 รีวิว)",
-    room: "ห้องแฟมิลี่ 20–28 ตร.ม.",
-    area: "สถานี Chaoyangmen สาย 2, 6 · 260 ม. · หวังฝูจิ่งราว 2 กม.",
-    price: { "2027-02-19": 13885, "2027-02-20": 14052 },
-    room2: { price: { "2027-02-19": 11038, "2027-02-20": 11038 }, room: "ห้อง 2 เตียง 20 ตร.ม. · เตียงเดี่ยว 2 เตียง · มีหน้าต่าง" },
-    lngLat: [116.4283, 39.9241],
-    pinyin: "Cháoyángmén 朝阳门",
+    tag: "ตัด",
+    tripId: 72223154,
+    rating: "9.5 (2,364 รีวิว)",
+    room: "Business Queen 21–25 ตร.ม. · ควีน 1 เตียง · มีหน้าต่าง",
+    area: "สถานี Sanyuanqiao สาย 10 + รถไฟสนามบิน ~800 ม. · ไท่กู่หลี่ ~2.1 กม.",
+    note: "อยู่ย่านซานหยวนเฉียว ไม่ใช่ซานหลี่ถุน เดินไปรถไฟใต้ดินก็ไกล",
+    price: { "2027-02-19": 8785, "2027-02-20": 9168 },
+    lngLat: [116.45319, 39.95243],
+    pinyin: "Quánjì Jiǔdiàn 全季酒店 · Sānyuánqiáo",
   },
-  hanting: {
-    name: "HanTing Premium Jinsong",
-    group: "far",
-    best: true,
-    tag: "ถูกสุด",
-    tripId: 451870,
-    tripSlug: "hanting-premium-hotel",
-    rating: "9.5 (2,038 รีวิว)",
-    room: "ห้องธุรกิจ · เตียงใหญ่ 1 + เตียงเดี่ยว 1",
-    area: "ติดสถานี Jinsong สาย 10 · ใกล้กั๋วเม่า นั่งไปซานหลี่ถุนไม่กี่สถานี",
-    price: { "2027-02-19": 8758, "2027-02-20": 8758 },
-    room2: { price: { "2027-02-19": 7060, "2027-02-20": 7060 }, room: "ห้อง 2 เตียง 20–22 ตร.ม. · เตียงเดี่ยว 2 เตียง" },
-    lngLat: [116.4624, 39.8839],
-    pinyin: "Jìnsōng 劲松",
-  },
-  huiting: {
-    name: "Huiting International",
-    group: "far",
+  jianguo: {
+    name: "JianGuo Hidden Hotel Wangfujing",
+    group: "cut",
     best: false,
-    tag: "อยู่ในห้าง",
-    tripId: 120727638,
-    tripSlug: "huiting-internationalhotel",
-    rating: "9.3 (3,653 รีวิว)",
-    room: "ห้องแฟมิลี่ 21–26 ตร.ม. · ควีน + เดี่ยว",
-    area: "สถานี Songjiazhuang สาย 5, 10 · 500 ม. · สาย 5 ตรงไปตงตาน/หวังฝูจิ่ง",
-    price: { "2027-02-19": 8787, "2027-02-20": 8787 },
-    room2: { price: { "2027-02-19": 6964, "2027-02-20": 6964 }, room: "Superior Twin 22–25 ตร.ม. · เตียงเดี่ยว 2 เตียง" },
-    room4: { price: { "2027-02-19": 10248, "2027-02-20": 10248 }, room: "ห้องดูเพล็กซ์ 2 ชั้น 35–50 ตร.ม. · ควีน 2 เตียง" },
-    lngLat: [116.4244, 39.8434],
-    pinyin: "Sòngjiāzhuāng 宋家庄",
+    tag: "ตัด",
+    tripId: 80943188,
+    rating: "9.4 (3,345 รีวิว)",
+    room: "ห้องเตียงแฝด 20–23 ตร.ม. · เตียงเดี่ยว 2 เตียง · มีหน้าต่าง",
+    area: "สถานี Jinyu Hutong สาย 8 ~150 ม. · ถนนหวังฝูจิ่ง <100 ม.",
+    note: "ดีถ้าจะพักหวังฝูจิ่ง แต่ไม่ใช่ซานหลี่ถุน และแพงสุด",
+    price: { "2027-02-19": 14825, "2027-02-20": 14825 },
+    lngLat: [116.40664, 39.91433],
+    pinyin: "Jiànguó Púyǐn 建国璞隐 · Jīnyú Hútòng",
   },
 };
+
+// Subway stations near the hotels, from OpenStreetMap.
+export const METRO: { name: string; zh: string; lines: string; lngLat: [number, number] }[] = [
+  { name: "Tuanjiehu", zh: "团结湖", lines: "สาย 3, 10", lngLat: [116.45561, 39.9322] },
+  { name: "Workers' Stadium", zh: "工人体育场", lines: "สาย 3, 17", lngLat: [116.4442, 39.93235] },
+  { name: "Dongdaqiao", zh: "东大桥", lines: "สาย 6", lngLat: [116.44556, 39.92148] },
+  { name: "Hujialou", zh: "呼家楼", lines: "สาย 6, 10", lngLat: [116.4555, 39.9221] },
+  { name: "Agricultural Exhibition Center", zh: "农业展览馆", lines: "สาย 10", lngLat: [116.45627, 39.94013] },
+  { name: "Liangmaqiao", zh: "亮马桥", lines: "สาย 10", lngLat: [116.45627, 39.94826] },
+  { name: "Sanyuanqiao", zh: "三元桥", lines: "สาย 10 · รถไฟสนามบิน PEK", lngLat: [116.45148, 39.95971] },
+  { name: "Dongsi Shitiao", zh: "东四十条", lines: "สาย 2, 3", lngLat: [116.42801, 39.93229] },
+  { name: "Jinyu Hutong", zh: "金鱼胡同", lines: "สาย 8", lngLat: [116.40492, 39.9147] },
+];
 
 export const OTHER_COSTS: [string, number][] = [
   ["อาหาร 5 วัน", 6500],
@@ -249,29 +237,9 @@ export const OTHER_COSTS: [string, number][] = [
   ["พระราชวังต้องห้าม จิ่งซาน พระราชวังฤดูร้อน และอื่นๆ", 700],
 ];
 
-export type RoomSize = 2 | 3 | 4;
-
-// How the group splits into rooms, e.g. 8 people at 3 a room = 3 + 3 + 2.
-export const roomSplit = (pax: number, size: RoomSize): number[] => {
-  const out: number[] = [];
-  let left = pax;
-  while (left > 0) {
-    const n = Math.min(size, left);
-    out.push(n === 1 ? 2 : n);
-    left -= n;
-  }
-  return out;
-};
-export const rooms = (pax: number, size: RoomSize = 3) => roomSplit(pax, size).length;
-export const hasSize = (h: Hotel, n: number) => n !== 4 || !!h.room4;
-export const roomPrice = (h: Hotel, n: number, checkIn: string) =>
-  n === 2 ? h.room2.price[checkIn] : n === 4 && h.room4 ? h.room4.price[checkIn] : h.price[checkIn];
-export const roomText = (h: Hotel, size: RoomSize) => (size === 2 ? h.room2.room : size === 4 ? (h.room4?.room ?? "ไม่มีห้อง 4 คน") : h.room);
-export const hotelTotal = (h: Hotel, f: Flight, pax: number, size: RoomSize) =>
-  roomSplit(pax, size).reduce((a, n) => a + roomPrice(h, n, f.checkIn), 0);
-export const hotelPerHead = (h: Hotel, f: Flight, pax: number, size: RoomSize = 3) => hotelTotal(h, f, pax, size) / pax;
-export const hotelLink = (h: Hotel, f: Flight, size: RoomSize = 3) =>
-  `https://th.trip.com/hotels/beijing-hotel-detail-${h.tripId}/${h.tripSlug}/?checkIn=${f.checkIn}&checkOut=${f.checkOut}&adult=${size}&crn=1&curr=THB`;
+export const hotelPerHead = (h: Hotel, f: Flight) => (h.price[f.checkIn] * ROOMS) / PAX;
+export const hotelLink = (h: Hotel, f: Flight) =>
+  `https://th.trip.com/hotels/detail/?cityId=1&hotelId=${h.tripId}&checkIn=${f.checkIn}&checkOut=${f.checkOut}&adult=2&crn=1&curr=THB`;
 
 export const SPOTS: { key: string; name: string; pinyin: string; blurb: string; highlights?: string[] }[] = [
   {
@@ -348,7 +316,7 @@ export type Area = {
 };
 
 export const AREAS: Area[] = [
-  { n: 2, name: "ซานหลี่ถุน ไท่กู่หลี่", pinyin: "Sānlǐtún Tàigǔlǐ 三里屯太古里", lngLat: [116.4545, 39.9365], label: [-26, 4, "end"], about: "ห้างแบบเปิดโล่ง แบรนด์ดัง ร้านอาหารนานาชาติ บาร์ และคราฟต์เบียร์", eat: "หม้อไฟไห่ตี้เลา · บาร์ · บรันช์", photo: {src: "/trips/beijing/sanlitun-1.jpg", credit: "Charlie fong · CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:West_Zone_of_Taikoo_Li_Sanlitun_Beijing_(cropped).jpg"} },
+  { n: 2, name: "ซานหลี่ถุน ไท่กู่หลี่", pinyin: "Sānlǐtún Tàigǔlǐ 三里屯太古里", lngLat: [116.4482, 39.9345], label: [-26, 4, "end"], about: "ห้างแบบเปิดโล่ง แบรนด์ดัง ร้านอาหารนานาชาติ บาร์ และคราฟต์เบียร์", eat: "หม้อไฟไห่ตี้เลา · บาร์ · บรันช์", photo: {src: "/trips/beijing/sanlitun-1.jpg", credit: "Charlie fong · CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:West_Zone_of_Taikoo_Li_Sanlitun_Beijing_(cropped).jpg"} },
   { n: 3, name: "กุ่ยเจีย ถนนผี", pinyin: "Guǐjiē 簋街", lngLat: [116.424, 39.9405], label: [-26, -34, "end"], about: "ถนนร้านอาหารยาวเกือบ 1 กม. โคมแดงเต็มถนน เปิดถึงดึก เหมาะกับแก๊งใหญ่", eat: "กุ้งเครย์ฟิชหม่าล่า (ร้าน Hu Da 胡大 คิวยาว)", photo: {src: "/trips/beijing/guijie-1.jpg", credit: "N509FZ · CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:Guijie_at_night_(20201011185902).jpg"} },
   { n: 4, name: "หนานหลัวกู่เซี่ยง", pinyin: "Nánluógǔxiàng 南锣鼓巷", lngLat: [116.4035, 39.937], label: [0, 46, "middle"], about: "ซอยหูท่งที่กลายเป็นถนนคนเดิน คาเฟ่ ร้านเล็กๆ", eat: "สตรีทฟู้ด · โยเกิร์ตปักกิ่ง", photo: {src: "/trips/beijing/nanluo-1.jpg", credit: "EditQ · CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:Nanluogu_Xiang_1.jpg"} },
   { n: 5, name: "สือช่าไห่ / โฮ่วไห่", pinyin: "Shíchàhǎi 什刹海 · Hòuhǎi 后海", lngLat: [116.386, 39.9405], label: [-26, -26, "end"], about: "ทะเลสาบกลางย่านหูท่ง เดินรอบทะเลสาบตอนบ่าย กลางคืนบาร์ดนตรีสดริมน้ำ", eat: "บาร์ริมทะเลสาบ · ของกินซอยเอียนไต่", photo: {src: "/trips/beijing/houhai-1.jpg", credit: "EditQ · CC0", href: "https://commons.wikimedia.org/wiki/File:Houhai_Lake_in_winter_5.jpg"} },
@@ -439,7 +407,7 @@ export const KNOW: [string, string][] = [
 
 export const TODO: [string, string][] = [
   ["ตอนนี้", "โหวตไฟลต์กับโรงแรมในแก๊ง นับคนให้ชัด แล้วให้คนเดียวจองตั๋วให้ทั้งแก๊งในการจองเดียว (เทียบราคา Trip.com กับ Agoda ก่อน)"],
-  ["ตอนนี้", "จองโรงแรมแบบยกเลิกฟรี ห้องละ 3 คน"],
+  ["ตอนนี้", "จองโรงแรมแบบยกเลิกฟรี 4 ห้อง ห้องละ 2 คน จองพร้อมกันทีเดียว (บางแบบห้องเหลือไม่กี่ห้อง)"],
   ["เช็กพาสปอร์ต", "ควรมีอายุเหลือเกิน 6 เดือน"],
   ["ล่วงหน้า", "ซื้อตั๋ว Universal วันจันทร์ 22 จากเว็บทางการหรือ Trip.com ตั๋วผูกชื่อกับพาสปอร์ต"],
   ["ล่วงหน้า", "เหมารถตู้ 9 ที่นั่งไปมู่เถียนอวี้ ไปกลับในวันเดียว"],
