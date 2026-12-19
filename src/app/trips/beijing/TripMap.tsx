@@ -13,7 +13,7 @@ const CITY: LngLatBoundsLike = [
   [116.378, 39.84],
   [116.5, 39.995],
 ];
-// The Sanlitun hotels and their subway stations. JianGuo (Wangfujing) shows under "ในเมือง".
+// The Sanlitun hotels and their subway stations.
 const STAY: LngLatBoundsLike = [
   [116.4375, 39.9185],
   [116.4600, 39.9375],

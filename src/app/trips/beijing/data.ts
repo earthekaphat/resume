@@ -13,7 +13,7 @@ export type Photo = {
 };
 
 export type FlightKey = "mu" | "cx" | "tg" | "ca";
-export type HotelKey = "orange" | "truego" | "enjoy" | "jianguo";
+export type HotelKey = "orange" | "truego" | "enjoy";
 export type HotelGroup = "a" | "b";
 
 export type Flight = {
@@ -137,7 +137,7 @@ export const HOTELS: Record<HotelKey, Hotel> = {
     rating: "9.5 (7,734 รีวิว)",
     room: "Selected Smart Room 24–26 ตร.ม. · เตียงเดี่ยว 2 เตียง",
     area: "ไท่กู่หลี่ ~500 ม. · สถานี Tuanjiehu สาย 3, 10 ~550 ม. · Workers' Stadium สาย 3, 17 ~600 ม.",
-    note: "แพงกว่า Orange คนละราว 1,400 แต่ห้องใหญ่กว่า เหมาะกับเพื่อนที่ไม่อยากนอนเตียงเดียวกัน",
+    note: "มีห้องลอฟต์ 2 ชั้นสำหรับ 4 คน (ควีน 2 เตียง 42–45 ตร.ม.) 13,597 บาท/4 คืน ตกคนละราว 3,400 ถูกกว่าห้อง 2 คน · 8 คนจอง 2 ห้องพอ (ราคาด้านล่างคิดแบบห้องละ 2 คน)",
     price: { "2027-02-19": 11457, "2027-02-20": 11457 },
     lngLat: [116.45035, 39.92931],
     pinyin: "Qiūguǒ Jiǔdiàn 秋果酒店 · Tuánjiéhú",
@@ -149,26 +149,12 @@ export const HOTELS: Record<HotelKey, Hotel> = {
     tag: "ติดสถานี",
     tripId: 80918327,
     rating: "9.6 (3,490 รีวิว)",
-    room: "Business Queen 18 ตร.ม. · ควีน 1 เตียง · มีหน้าต่าง · ของว่างฟรี 20:00–24:00",
+    room: "Business Queen 18 ตร.ม. · ควีน 1 เตียง · มีหน้าต่าง · ชักโครกอัจฉริยะมีที่ฉีดล้าง · ของว่างฟรี 20:00–24:00",
     area: "สถานี Tuanjiehu สาย 3, 10 ~100 ม. · ไท่กู่หลี่ ~700 ม. (เดิน 10 นาที)",
     note: "รีวิวบอกว่ารอบๆ ไม่มีร้านสะดวกซื้อหรือร้านอาหารเช้า",
     price: { "2027-02-19": 9879, "2027-02-20": 10549 },
     lngLat: [116.45615, 39.93152],
     pinyin: "Yǐnzhuó Jiǔdiàn 隐卓酒店",
-  },
-  jianguo: {
-    name: "JianGuo Hidden Hotel Wangfujing",
-    group: "b",
-    best: false,
-    tag: "อยู่หวังฝูจิ่ง ติดสถานี",
-    tripId: 80943188,
-    rating: "9.4 (3,345 รีวิว)",
-    room: "ห้องเตียงแฝด 20–23 ตร.ม. · เตียงเดี่ยว 2 เตียง · มีหน้าต่าง",
-    area: "สถานี Jinyu Hutong สาย 8 ~150 ม. · ถนนหวังฝูจิ่ง <100 ม.",
-    note: "ไม่ได้อยู่ซานหลี่ถุน ไปไท่กู่หลี่ต้องนั่ง DiDi ราว 15–20 นาที แต่เดินไปพระราชวังกับถนนหวังฝูจิ่งได้ · แพงสุด",
-    price: { "2027-02-19": 14825, "2027-02-20": 14825 },
-    lngLat: [116.40664, 39.91433],
-    pinyin: "Jiànguó Púyǐn 建国璞隐 · Jīnyú Hútòng",
   },
 };
 
@@ -180,7 +166,6 @@ export const METRO: { name: string; zh: string; lines: string; lngLat: [number, 
   { name: "Hujialou", zh: "呼家楼", lines: "สาย 6, 10", lngLat: [116.4555, 39.9221] },
   { name: "Agricultural Exhibition Center", zh: "农业展览馆", lines: "สาย 10", lngLat: [116.45627, 39.94013] },
   { name: "Dongsi Shitiao", zh: "东四十条", lines: "สาย 2, 3", lngLat: [116.42801, 39.93229] },
-  { name: "Jinyu Hutong", zh: "金鱼胡同", lines: "สาย 8", lngLat: [116.40492, 39.9147] },
 ];
 
 export const OTHER_COSTS: [string, number][] = [
