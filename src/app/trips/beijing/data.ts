@@ -40,6 +40,8 @@ export type Hotel = {
   room: string;
   area: string;
   note: string;
+  // Short highlights shown as badges at the top of the card.
+  badges?: string[];
   // Room total for 4 nights, 2 adults, keyed by check-in date. Free cancellation, no breakfast.
   price: Record<string, number>;
   // WGS84 (converted from the GCJ-02 points Trip.com gives) so the pins sit right on OpenStreetMap.
@@ -133,6 +135,7 @@ export const HOTELS: Record<HotelKey, Hotel> = {
     group: "a",
     best: true,
     tag: "มีเตียงแยก · รีวิวเยอะสุด",
+    badges: ["🛏️ มีห้อง 4 คน ~3,400/คน"],
     tripId: 72922538,
     rating: "9.5 (7,734 รีวิว)",
     room: "Selected Smart Room 24–26 ตร.ม. · เตียงเดี่ยว 2 เตียง",
@@ -147,9 +150,10 @@ export const HOTELS: Record<HotelKey, Hotel> = {
     group: "b",
     best: false,
     tag: "ติดสถานี",
+    badges: ["🚽 ชักโครกอัจฉริยะ ฉีดล้างได้"],
     tripId: 80918327,
     rating: "9.6 (3,490 รีวิว)",
-    room: "Business Queen 18 ตร.ม. · ควีน 1 เตียง · มีหน้าต่าง · ชักโครกอัจฉริยะมีที่ฉีดล้าง · ของว่างฟรี 20:00–24:00",
+    room: "Business Queen 18 ตร.ม. · ควีน 1 เตียง · มีหน้าต่าง · ของว่างฟรี 20:00–24:00",
     area: "สถานี Tuanjiehu สาย 3, 10 ~100 ม. · ไท่กู่หลี่ ~700 ม. (เดิน 10 นาที)",
     note: "รีวิวบอกว่ารอบๆ ไม่มีร้านสะดวกซื้อหรือร้านอาหารเช้า",
     price: { "2027-02-19": 9879, "2027-02-20": 10549 },

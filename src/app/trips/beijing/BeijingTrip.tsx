@@ -190,9 +190,16 @@ export function BeijingTrip() {
                       <div key={k} className={s.optWrap}>
                         <label className={s.opt}>
                           <input type="radio" name="ht" checked={ht === k} onChange={() => setHt(k)} />
-                          <span className={v.best ? s.tag : s.tagAlt}>
-                            {v.best ? "⭐ " : ""}
-                            {v.tag}
+                          <span className={s.tags}>
+                            <span className={v.best ? s.tag : s.tagAlt}>
+                              {v.best ? "⭐ " : ""}
+                              {v.tag}
+                            </span>
+                            {v.badges?.map((b) => (
+                              <span key={b} className={s.badge}>
+                                {b}
+                              </span>
+                            ))}
                           </span>
                           <b className={s.optName}>{v.name}</b>
                           <span className={s.optDates}>★ {v.rating}</span>
