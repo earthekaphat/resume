@@ -13,7 +13,7 @@ const CITY: LngLatBoundsLike = [
   [116.378, 39.84],
   [116.5, 39.995],
 ];
-// The Sanlitun hotels and their subway stations. JI (Sanyuanqiao) and JianGuo (Wangfujing) show under "ในเมือง".
+// The Sanlitun hotels and their subway stations. JianGuo (Wangfujing) shows under "ในเมือง".
 const STAY: LngLatBoundsLike = [
   [116.4375, 39.9185],
   [116.4600, 39.9375],
@@ -54,7 +54,7 @@ function bilingual(style: StyleSpecification) {
 export type MapFocus = { n?: number; hotel?: HotelKey; at: number } | null;
 type View = "stay" | "city" | "wide";
 const BOUNDS: Record<View, LngLatBoundsLike> = { stay: STAY, city: CITY, wide: WIDE };
-const TIER = { a: s.mTierA, b: s.mTierB, cut: s.mTierCut };
+const TIER = { a: s.mTierA, b: s.mTierB };
 
 export function TripMap({ selected, focus }: { selected: HotelKey; focus: MapFocus }) {
   const box = useRef<HTMLDivElement>(null);

@@ -13,8 +13,8 @@ export type Photo = {
 };
 
 export type FlightKey = "mu" | "cx" | "tg" | "ca";
-export type HotelKey = "orange" | "truego" | "enjoy" | "truegoc" | "qiuguo" | "ji" | "jianguo";
-export type HotelGroup = "a" | "b" | "cut";
+export type HotelKey = "orange" | "truego" | "enjoy" | "jianguo";
+export type HotelGroup = "a" | "b";
 
 export type Flight = {
   name: string;
@@ -106,8 +106,7 @@ export const FLIGHTS: Record<FlightKey, Flight> = {
 
 export const HOTEL_GROUPS: { key: HotelGroup; title: string; blurb: string }[] = [
   { key: "a", title: "น่าจอง", blurb: "เดินถึงไท่กู่หลี่ไม่เกิน 7 นาที" },
-  { key: "b", title: "สำรอง", blurb: "ติดรถไฟใต้ดิน แต่เดินไปไท่กู่หลี่ไกลกว่า" },
-  { key: "cut", title: "ตัดออก", blurb: "เก็บไว้เทียบ ไม่แนะนำ" },
+  { key: "b", title: "สำรอง", blurb: "ติดสถานีรถไฟใต้ดิน ไม่เกิน 150 ม." },
 ];
 
 export const PAX = 8;
@@ -157,58 +156,16 @@ export const HOTELS: Record<HotelKey, Hotel> = {
     lngLat: [116.45615, 39.93152],
     pinyin: "Yǐnzhuó Jiǔdiàn 隐卓酒店",
   },
-  truegoc: {
-    name: "TRUE GO Hotel Chaoyangmen",
-    group: "b",
-    best: false,
-    tag: "ถูกสุด",
-    tripId: 54527609,
-    rating: "9.6 (2,528 รีวิว)",
-    room: "Smart Bedroom 15–18 ตร.ม. · เตียงคู่ 1 เตียง · มีหน้าต่าง",
-    area: "สถานี Dongdaqiao สาย 6 ~500 ม. (สาย 6 ไปหนานหลัวกู่เซี่ยงได้ตรง) · ไท่กู่หลี่ ~1.6 กม.",
-    note: "ห้องเล็ก Trip.com เขียนว่าใกล้ Sanlitun แต่จริงๆ ห่างไท่กู่หลี่ราว 20 นาทีเดิน",
-    price: { "2027-02-19": 7682, "2027-02-20": 7779 },
-    lngLat: [116.43944, 39.92069],
-    pinyin: "Qiūguǒ Jiǔdiàn 秋果酒店 · Cháoyángmén",
-  },
-  qiuguo: {
-    name: "Qiuguo Hotel Dongdaqiao",
-    group: "cut",
-    best: false,
-    tag: "ตัด",
-    tripId: 132359488,
-    rating: "9.6 (499 รีวิว)",
-    room: "Hollywood Twin 24–26 ตร.ม. · เตียงเดี่ยว 2 เตียง · มีหน้าต่าง",
-    area: "สถานี Dongdaqiao สาย 6 ~250 ม. · ไท่กู่หลี่ ~1.3 กม.",
-    note: "ราคาเท่า TRUE GO Tuanjiehu แต่ไกลกว่า และเพิ่งเปิด รีวิวยังน้อย",
-    price: { "2027-02-19": 11432, "2027-02-20": 11432 },
-    lngLat: [116.44323, 39.92289],
-    pinyin: "Qiūguǒ Jiǔdiàn 秋果酒店 · Dōngdàqiáo",
-  },
-  ji: {
-    name: "JI Hotel Yansha Sanyuanqiao",
-    group: "cut",
-    best: false,
-    tag: "ตัด",
-    tripId: 72223154,
-    rating: "9.5 (2,364 รีวิว)",
-    room: "Business Queen 21–25 ตร.ม. · ควีน 1 เตียง · มีหน้าต่าง",
-    area: "สถานี Sanyuanqiao สาย 10 + รถไฟสนามบิน ~800 ม. · ไท่กู่หลี่ ~2.1 กม.",
-    note: "อยู่ย่านซานหยวนเฉียว ไม่ใช่ซานหลี่ถุน เดินไปรถไฟใต้ดินก็ไกล",
-    price: { "2027-02-19": 8785, "2027-02-20": 9168 },
-    lngLat: [116.45319, 39.95243],
-    pinyin: "Quánjì Jiǔdiàn 全季酒店 · Sānyuánqiáo",
-  },
   jianguo: {
     name: "JianGuo Hidden Hotel Wangfujing",
-    group: "cut",
+    group: "b",
     best: false,
-    tag: "ตัด",
+    tag: "อยู่หวังฝูจิ่ง ติดสถานี",
     tripId: 80943188,
     rating: "9.4 (3,345 รีวิว)",
     room: "ห้องเตียงแฝด 20–23 ตร.ม. · เตียงเดี่ยว 2 เตียง · มีหน้าต่าง",
     area: "สถานี Jinyu Hutong สาย 8 ~150 ม. · ถนนหวังฝูจิ่ง <100 ม.",
-    note: "ดีถ้าจะพักหวังฝูจิ่ง แต่ไม่ใช่ซานหลี่ถุน และแพงสุด",
+    note: "ไม่ได้อยู่ซานหลี่ถุน ไปไท่กู่หลี่ต้องนั่ง DiDi ราว 15–20 นาที แต่เดินไปพระราชวังกับถนนหวังฝูจิ่งได้ · แพงสุด",
     price: { "2027-02-19": 14825, "2027-02-20": 14825 },
     lngLat: [116.40664, 39.91433],
     pinyin: "Jiànguó Púyǐn 建国璞隐 · Jīnyú Hútòng",
@@ -222,8 +179,6 @@ export const METRO: { name: string; zh: string; lines: string; lngLat: [number, 
   { name: "Dongdaqiao", zh: "东大桥", lines: "สาย 6", lngLat: [116.44556, 39.92148] },
   { name: "Hujialou", zh: "呼家楼", lines: "สาย 6, 10", lngLat: [116.4555, 39.9221] },
   { name: "Agricultural Exhibition Center", zh: "农业展览馆", lines: "สาย 10", lngLat: [116.45627, 39.94013] },
-  { name: "Liangmaqiao", zh: "亮马桥", lines: "สาย 10", lngLat: [116.45627, 39.94826] },
-  { name: "Sanyuanqiao", zh: "三元桥", lines: "สาย 10 · รถไฟสนามบิน PEK", lngLat: [116.45148, 39.95971] },
   { name: "Dongsi Shitiao", zh: "东四十条", lines: "สาย 2, 3", lngLat: [116.42801, 39.93229] },
   { name: "Jinyu Hutong", zh: "金鱼胡同", lines: "สาย 8", lngLat: [116.40492, 39.9147] },
 ];

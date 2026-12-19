@@ -29,7 +29,7 @@ const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
 const OTHER_SUM = OTHER_COSTS.reduce((a, [, v]) => a + v, 0);
 // Cheapest and dearest total per head over every flight and every hotel we still recommend.
 const TOTALS = (Object.keys(FLIGHTS) as FlightKey[]).flatMap((f) =>
-  (Object.keys(HOTELS) as HotelKey[]).filter((h) => HOTELS[h].group !== "cut").map((h) => FLIGHTS[f].price + hotelPerHead(HOTELS[h], FLIGHTS[f]) + OTHER_SUM),
+  (Object.keys(HOTELS) as HotelKey[]).map((h) => FLIGHTS[f].price + hotelPerHead(HOTELS[h], FLIGHTS[f]) + OTHER_SUM),
 );
 const BUDGET = `~${fmt(Math.round(Math.min(...TOTALS) / 100) * 100)}–${fmt(Math.round(Math.max(...TOTALS) / 100) * 100)}`;
 
@@ -80,7 +80,7 @@ export function BeijingTrip() {
             <span>ก.พ. 2570</span>
           </h1>
           <p className={s.lede}>
-            4 ไฟลต์กับ 7 โรงแรมแถวซานหลี่ถุนให้แก๊งโหวต กดเลือกแล้วราคากับกำหนดการเปลี่ยนตาม ได้ไปทั้งกำแพงเมืองจีนและ Universal แถมเจอเทศกาลโคมไฟวันเสาร์
+            4 ไฟลต์กับ 4 โรงแรมให้แก๊งโหวต กดเลือกแล้วราคากับกำหนดการเปลี่ยนตาม ได้ไปทั้งกำแพงเมืองจีนและ Universal แถมเจอเทศกาลโคมไฟวันเสาร์
           </p>
           <dl className={s.facts}>
             <div>
@@ -173,7 +173,7 @@ export function BeijingTrip() {
         </div>
 
         <h3 className={s.step}>
-          <span>2</span>โรงแรมแถวซานหลี่ถุน <small>{PAX} คน {ROOMS} ห้อง ห้องละ 2 คน</small>
+          <span>2</span>โรงแรม <small>{PAX} คน {ROOMS} ห้อง ห้องละ 2 คน</small>
         </h3>
         <div role="radiogroup" aria-label="เลือกโรงแรม">
           {HOTEL_GROUPS.map((g) => (
@@ -187,7 +187,7 @@ export function BeijingTrip() {
                   .map((k) => {
                     const v = HOTELS[k];
                     return (
-                      <div key={k} className={`${s.optWrap} ${v.group === "cut" ? s.optCut : ""}`}>
+                      <div key={k} className={s.optWrap}>
                         <label className={s.opt}>
                           <input type="radio" name="ht" checked={ht === k} onChange={() => setHt(k)} />
                           <span className={v.best ? s.tag : s.tagAlt}>
@@ -290,7 +290,7 @@ export function BeijingTrip() {
 
       <section id="map" className={s.section}>
         <h2 className={s.h2}>แผนที่</h2>
-        <p className={s.sub}>ไอคอนเตียงคือโรงแรม เขียว = น่าจอง ส้ม = สำรอง เทา = ตัด (ตัวที่เลือกใหญ่ขึ้น) · ป้าย M สีน้ำเงินคือสถานีรถไฟใต้ดินพร้อมเลขสาย · รูปกลมคือที่เที่ยว เลขตรงกับการ์ดใต้แผนที่ · แตะหมุดเพื่อดูรายละเอียด บนมือถือใช้สองนิ้วเลื่อนแผนที่</p>
+        <p className={s.sub}>ไอคอนเตียงคือโรงแรม เขียว = น่าจอง ส้ม = สำรอง (ตัวที่เลือกใหญ่ขึ้น) · ป้าย M สีน้ำเงินคือสถานีรถไฟใต้ดินพร้อมเลขสาย · รูปกลมคือที่เที่ยว เลขตรงกับการ์ดใต้แผนที่ · แตะหมุดเพื่อดูรายละเอียด บนมือถือใช้สองนิ้วเลื่อนแผนที่</p>
         <TripMap selected={ht} focus={focus} />
         <ol className={s.areas}>
           {AREAS.map((a) => (
